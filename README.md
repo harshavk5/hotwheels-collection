@@ -1,5 +1,7 @@
 # The 1:64 Museum
 
+Live: https://the-164-museum.harsha-kandikonda.workers.dev (Cloudflare Workers static assets, auto-deploys from main)
+
 A personal Hot Wheels collection, presented as a museum exhibition site.
 
 - **View it:** open `index.html` in a browser, or serve the folder with `python3 -m http.server` and visit http://localhost:8000.
