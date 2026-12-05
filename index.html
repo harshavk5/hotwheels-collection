@@ -6,473 +6,406 @@
 <title>The 1:64 Museum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed: a museum after hours, reverent and dry-witted
-   IDEA the Stuttgart car museums: dark atrium, white-box pedestals, brushed aluminium spec plaques
-   PICTURE real photographs of every casting on white plinths; three featured cars under spotlights in the atrium
-   COLOUR gallery white #F8F9FA, aluminium #E2E8F0, obsidian #0B0C10, spotlight gold #D4AF37 (the person's palette)
-   TYPE Inter for headings and text, JetBrains Mono for exhibit numbers and plaques
-   LAYOUT laptop: headline across the top, three plinths beneath, telemetry strip at the foot; phone: stacked, same order */
-:root{color-scheme:light;--white:#F8F9FA;--alu:#E2E8F0;--alu2:#cbd3de;--obs:#0B0C10;--obs2:#16181f;--gold:#D4AF37;--ink:#0B0C10;--mute:#4a5361;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+/* VOICE a brand museum site: calm, confident, image-led, very little decoration
+   IDEA the car-maker museum web page: white page, grey studio panels, big type, an anchor tab bar, one dark chapter
+   PICTURE the photographed cars themselves, multiplied onto light-grey studio panels; a rotating hero exhibit
+   COLOUR white, ink #010205, studio grey #EEEFF2, secondary #6B6D70, night #0E1418 for the manifesto and footer
+   TYPE Inter Tight throughout, 600 for headings, tabular numerals for exhibit numbers
+   LAYOUT header, full-width hero panel, sticky anchor tabs, chapters stacked; phone: one column in the same order */
+:root{color-scheme:light;--bg:#fff;--ink:#010205;--grey:#EEEFF2;--grey2:#D8D8DB;--mute:#6B6D70;--night:#0E1418;--focus:#1A44EA;--r:8px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--white);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-button,input{font:inherit}
-button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
-.mono{font-family:var(--mono)}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--obs) 88%,transparent);backdrop-filter:blur(10px);color:#e9ecf1}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-nav b{font-weight:800;margin-right:auto}
-nav b span{color:var(--gold)}
-nav a{color:#c4cad4;text-decoration:none;font-size:14px}
-nav a:hover{color:#fff}
-/* Atrium */
-.atrium{background:radial-gradient(ellipse 60% 55% at 50% 0%,#2a2c35 0%,transparent 70%),var(--obs);color:#f4f5f7;padding-bottom:0}
-.atrium .wrap>.tele{margin-bottom:clamp(28px,4vw,56px)}
-.atrium h1{font-size:clamp(36px,5vw,66px);font-weight:800;max-width:21ch}
-.atrium .sub{font-size:clamp(17px,1.6vw,20px);color:#b9c0cb;max-width:62ch;margin:16px 0 0}
-.atrium .alt{color:var(--gold);font-weight:600;margin:0 0 14px;font-size:17px}
-.floor{position:relative;margin-top:clamp(20px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);align-items:end}
-.floor .beam{position:absolute;inset:-80px 0 0;background:radial-gradient(ellipse 22% 70% at 17% 0%,rgba(255,236,190,.16),transparent 70%),radial-gradient(ellipse 22% 70% at 50% 0%,rgba(255,236,190,.20),transparent 70%),radial-gradient(ellipse 22% 70% at 83% 0%,rgba(255,236,190,.16),transparent 70%);pointer-events:none}
-.ped{position:relative;background:linear-gradient(180deg,#fdfdfd,#eef1f4);border-radius:16px 16px 0 0;padding:clamp(10px,2vw,22px) clamp(8px,1.5vw,18px) 0;box-shadow:0 -1px 0 #fff inset,0 30px 50px -30px rgba(0,0,0,.7);cursor:pointer;border:0;text-align:left;color:var(--ink);display:flex;flex-direction:column}
-.ped:nth-child(3){transform:translateY(-14px)}
-.ped .ph{height:clamp(110px,15vw,210px)}
-.ped .lab{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:10px 4px 14px;border-top:1px solid var(--alu);font-size:14px;font-weight:600}
-.ped .lab span{font-family:var(--mono);font-size:13px;color:var(--mute);font-weight:400;white-space:nowrap}
-.ph{position:relative;display:grid;place-items:center}
-.ph::before{content:"";position:absolute;left:10%;right:10%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.28),transparent 70%)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.04) saturate(1.06);transition:transform .5s ease}
-.pend{display:grid;place-items:center;text-align:center;width:100%;height:100%;border-radius:10px;background:repeating-linear-gradient(135deg,#f1f3f6 0 10px,#eceff3 10px 20px);color:var(--mute);font-size:13px;font-family:var(--mono)}
-.pend b{display:block;font-size:22px;color:#b3bbc6;font-weight:600}
-.tele{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--alu2);border-radius:14px;overflow:hidden;margin-top:28px;box-shadow:0 18px 40px -26px rgba(11,12,16,.45)}
-.tele div{background:rgba(248,249,250,.92);padding:16px 18px;color:var(--ink)}
-.tele b{display:block;font-family:var(--mono);font-size:clamp(24px,3vw,34px);font-weight:600;font-variant-numeric:tabular-nums}
-.tele span{font-size:13px;color:var(--mute)}
-.tele .joy b{color:#9b7b17}
-/* Manifesto */
-.mani{background:var(--alu)}
-.mani .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
-.mani h2{font-size:clamp(32px,4vw,52px)}
-.plaque{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.4));backdrop-filter:blur(8px);border-radius:18px;padding:clamp(22px,3vw,40px);box-shadow:0 30px 60px -40px rgba(11,12,16,.5),inset 0 1px 0 #fff}
-.plaque p{margin:0 0 16px;max-width:64ch;font-size:17px}
-.plaque p:last-child{margin:0}
-.plaque q{display:block;font-weight:600;font-size:clamp(19px,2vw,23px);line-height:1.35;margin:0 0 18px;quotes:none}
-.mani .side p{color:var(--mute);margin:16px 0 0;max-width:40ch}
-/* Exhibition */
-.hall h2{font-size:clamp(32px,4vw,52px)}
-.hall .intro{color:var(--mute);max-width:60ch;margin:12px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 8px;position:sticky;top:52px;z-index:10;background:color-mix(in srgb,var(--white) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0}
-.wings{display:flex;flex-wrap:wrap;gap:6px}
-.wings button,.view button{border:0;background:var(--alu);color:var(--ink);padding:10px 14px;min-height:44px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500}
-.wings button[aria-pressed=true],.view button[aria-pressed=true]{background:var(--obs);color:#fff}
-.wings small{font-family:var(--mono);opacity:.65;margin-left:6px}
-.search{flex:1 1 220px;display:flex}
-.search input{width:100%;font-size:16px;padding:11px 16px;border-radius:999px;border:1px solid var(--alu2);background:#fff;min-height:44px}
-.view{display:flex;gap:4px;background:var(--alu);padding:4px;border-radius:999px}
-.view button{background:transparent;min-height:36px}
-.count{font-family:var(--mono);font-size:13px;color:var(--mute);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(14px,2vw,26px)}
-.card{position:relative;background:#fff;border-radius:18px;padding:22px 16px 14px;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 1px 0 #fff inset,0 20px 30px -28px rgba(11,12,16,.55);border:0;text-align:left;color:inherit;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 30px 40px -28px rgba(11,12,16,.6)}
-.stage{position:relative;height:170px}
-.stage .ph{height:100%}
-.card:hover .ph img{transform:scale(1.06) rotate(-1deg)}
-.spec{margin-top:12px;border-radius:10px;padding:10px 12px;background:linear-gradient(100deg,#e9edf2 0%,#f7f9fb 40%,#dfe5ec 70%,#eef1f5 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #c3cbd6;flex:1;display:flex;flex-direction:column;gap:6px}
-.spec .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.spec .no{font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap}
-.spec h3{font-size:16px;font-weight:600;line-height:1.25}
-.spec p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
-.spec p i{font-style:normal;color:#8a6d12}
-.tier{font-family:var(--mono);font-size:13px;padding:2px 8px;border-radius:6px;white-space:nowrap}
-.t-M{background:#1d4ed8;color:#fff}
-.t-S{background:linear-gradient(135deg,#f3f4f6,#a7afba 55%,#e5e7eb);color:#1f2937;box-shadow:inset 0 0 0 1px #9aa3ae}
-.t-P{background:#0B0C10;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.dup{font-family:var(--mono);font-size:13px;color:#7c2d12;background:#fde9d9;padding:1px 7px;border-radius:6px;align-self:flex-start}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(16px,4vw,64px)}
+.num{font-variant-numeric:tabular-nums}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;min-height:44px;border:0;background:none;padding:0;cursor:pointer}
+.more::after{content:"→";transition:transform .2s}
+.more:hover::after{transform:translateX(4px)}
+/* Header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;gap:16px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.hl{display:flex;gap:24px;font-size:15px}
+.hl a{text-decoration:none;color:var(--mute)}
+.hl a:hover{color:var(--ink)}
+.hl.r{justify-content:flex-end}
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--grey) 0%,var(--grey) 78%,#fff 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:clamp(16px,3vw,48px);min-height:min(78svh,720px);padding-block:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(40px,5.6vw,84px)}
+.hero .lede{font-size:clamp(17px,1.4vw,20px);color:#3b3d40;margin-top:20px;max-width:42ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:#2a2c30}
+.btn:not(.pri):hover{background:rgba(1,2,5,.05)}
+.show{position:relative;align-self:stretch;min-height:300px}
+.show figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.show figure.on{opacity:1}
+.show img{position:absolute;inset:0 0 44px;width:100%;height:calc(100% - 44px);object-fit:contain;mix-blend-mode:multiply}
+.show figcaption{position:absolute;right:0;bottom:0;font-size:14px;color:var(--mute);display:flex;gap:16px;align-items:center}
+.dots{display:flex;gap:6px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grey2)}
+.dots button[aria-current=true]::before{background:var(--ink)}
+/* Anchor tabs */
+.tabs{position:sticky;top:64px;z-index:25;background:#fff;border-bottom:1px solid var(--grey2)}
+.tabs .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:52px;text-decoration:none;color:var(--mute);border-bottom:2px solid transparent;font-size:15px}
+.tabs a[aria-current=true]{color:var(--ink);border-color:var(--ink)}
+/* Chapters */
+.ch{padding-block:clamp(56px,8vw,128px)}
+.ch h2{font-size:clamp(32px,3.6vw,52px)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro p{font-size:18px;color:#3b3d40;max-width:62ch}
+.intro p+p{margin-top:16px}
+.intro .more{margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:32px 24px;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--grey2);padding-top:32px}
+.figs b{display:block;font-size:clamp(36px,4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:clamp(40px,5vw,72px)}
+.panel{position:relative;background:var(--grey);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.panel img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s ease}
+.strip .panel{aspect-ratio:4/3}
+.strip .panel:first-child{aspect-ratio:auto}
+.pend{color:var(--mute);font-size:14px;text-align:center;padding:16px}
+.pend b{display:block;font-size:28px;font-weight:600;color:#b4b6ba;font-variant-numeric:tabular-nums}
+/* Wings */
+.wings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
+.wing{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0;cursor:pointer}
+.wing .panel{aspect-ratio:4/3;width:100%}
+.wing:hover .panel img{transform:scale(1.05)}
+.wing h3{font-size:22px;margin-top:16px}
+.wing p{color:var(--mute);margin-top:4px}
+.wing .more{margin-top:4px;min-height:36px}
+/* Filter bar */
+.bar{position:sticky;top:117px;z-index:20;background:#fff;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 0;margin-top:clamp(40px,5vw,72px);border-bottom:1px solid var(--grey2)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:4px;cursor:pointer;color:var(--mute);font-size:15px}
+.seg button:hover{background:var(--grey)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg small{margin-left:6px;opacity:.7;font-variant-numeric:tabular-nums}
+.find{flex:1 1 240px;max-width:420px;margin-left:auto}
+.find input{width:100%;min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--grey2);border-radius:4px;background:#fff}
+.find input:focus{border-color:var(--ink);outline:0}
+.count{color:var(--mute);font-size:14px;margin:20px 0}
+/* Gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:40px 16px}
+.card{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0;cursor:pointer}
+.card .panel{aspect-ratio:4/3;width:100%}
+.card:hover .panel img{transform:scale(1.06)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.card h3{font-size:18px;margin-top:6px;line-height:1.25}
+.card p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+.guess{color:#7a5d00}
+.tag{display:inline-flex;align-items:center;font-size:13px;line-height:1;padding:5px 8px;border-radius:4px;white-space:nowrap;font-weight:500}
+.t-M{background:#E3EBFF;color:#1A44EA}
+.t-S{background:linear-gradient(135deg,#f4f4f6,#c9ccd2);color:#2c2e33}
+.t-P{background:var(--ink);color:#fff}
+.dupt{background:#FFF1E0;color:#8a4b00}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
 .empty{padding:48px 0;color:var(--mute)}
-/* Registry */
-.scroll{overflow-x:auto}
+/* Manifesto */
+.night{background:var(--night);color:#fff}
+.mani{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,96px);align-items:center}
+.mani blockquote{margin:0;font-size:clamp(26px,2.8vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.mani .body p{color:#c9ccd2;font-size:18px;max-width:58ch}
+.mani .body p+p{margin-top:16px}
+.mani .panel{aspect-ratio:16/10;margin-top:32px}
+.night h2{margin-bottom:24px}
+/* Archive */
+.scroll{overflow-x:auto;margin-top:32px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:10px 12px;border-bottom:2px solid var(--obs);white-space:nowrap}
-th button{all:unset;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px}
-th button:focus-visible{outline:2px solid var(--gold)}
-td{padding:10px 12px;border-bottom:1px solid var(--alu)}
-td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{text-align:left;font-weight:600;font-size:14px;padding:12px;border-bottom:1px solid var(--ink);white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;min-height:32px;align-items:center}
+th button:focus-visible{outline:2px solid var(--focus)}
+td{padding:12px;border-bottom:1px solid var(--grey2)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 tbody tr{cursor:pointer}
-tbody tr:hover{background:#fff}
-/* Modal */
-.modal{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse 45% 55% at 50% 0%,#ffffff,#f1f3f6 55%,#dfe4ea);color:var(--ink);display:none;flex-direction:column;overflow:auto}
+tbody tr:hover{background:var(--grey)}
+.abar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
+.abar .find{margin-left:0}
+/* Workshop */
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
+.box{background:var(--grey);border-radius:var(--r);padding:28px}
+.box h3{font-size:20px}
+.box p{color:#3b3d40;margin-top:8px}
+.box ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
+.box li button{all:unset;cursor:pointer;display:flex;gap:10px;padding:6px 0;font-size:15px}
+.box li button:hover{text-decoration:underline}
+.box li span{color:var(--mute);font-variant-numeric:tabular-nums;width:2.6em;flex:none}
+/* Footer */
+footer{background:var(--night);color:#b5b8bd;font-size:15px;padding-block:56px}
+footer .wrap{display:grid;grid-template-columns:2fr 3fr auto;gap:24px;align-items:start}
+footer b{color:#fff;font-size:18px}
+footer a{color:#fff}
+/* Inspection */
+.modal{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column;overflow:auto}
 .modal.open{display:flex}
-.mtop{display:flex;align-items:center;gap:10px;padding:14px max(4vw,16px);flex-wrap:wrap}
-.mtop .no{font-family:var(--mono);color:#8a6d12;font-size:14px;margin-right:auto}
-.ib{border:0;background:#fff;color:var(--ink);min-width:44px;min-height:44px;border-radius:999px;cursor:pointer;font-size:15px;padding:0 14px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px var(--alu)}
-.ib:hover{background:var(--alu)}
-.mstage{position:relative;flex:1;min-height:260px;display:grid;place-items:center;padding:20px 0 34px;overflow:hidden;cursor:zoom-in;touch-action:none}
-.mstage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgba(160,170,184,.22))}
-.mwrap{position:relative;width:min(80%,880px);height:max(200px,min(56svh,calc(100svh - 350px),560px))}
-.mcar{position:absolute;inset:0;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--z,1));transition:transform .2s ease-out;mix-blend-mode:multiply}
-.mcar .ph{height:100%}
-.mcar .ph::before{bottom:4%}
-.mplaque{margin:0 auto 24px;width:min(100% - 32px,900px);background:rgba(255,255,255,.66);backdrop-filter:blur(14px);border-radius:16px;padding:18px 22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.45),inset 0 1px 0 #fff,0 0 0 1px rgba(203,211,222,.7)}
-.mplaque h3{font-size:clamp(22px,3vw,32px);margin:6px 0 8px}
-.mplaque p{margin:0;color:var(--mute)}
-.mplaque .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.credit{font-size:13px;color:var(--mute);margin-top:10px}
-.credit a{color:inherit}
-.memo{margin-top:16px;display:none}
-.memo.on{display:block}
-.memo label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-.memo textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--alu2);border-radius:10px;padding:10px 12px;resize:vertical}
-.memo small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
-.toggle[aria-pressed=true]{background:var(--gold);color:var(--obs)}
-footer{background:var(--obs);color:#9aa2ae;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-footer b{color:#f4f5f7}
-@supports (animation-timeline:view()){.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
-@keyframes rise{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media (max-width:820px){.mani .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.bar{position:static}}
-@media (max-width:600px){nav a{display:none}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--alu)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-family:Inter,sans-serif}.stack td:empty{display:none}.ped:nth-child(3){transform:none}.floor{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.floor .ped:nth-child(n+4){display:none}.floor .ped:first-of-type{grid-column:1/-1}}
+.mtop{display:flex;align-items:center;gap:8px;padding:12px clamp(16px,4vw,64px);border-bottom:1px solid var(--grey2)}
+.mtop .no{margin-right:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.ib{border:0;background:var(--grey);min-width:44px;height:44px;border-radius:4px;cursor:pointer;font-size:16px;padding:0 12px}
+.ib:hover{background:var(--grey2)}
+.mbody{flex:1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(16px,3vw,48px);padding:clamp(16px,3vw,40px) clamp(16px,4vw,64px)}
+.mstage{position:relative;background:var(--grey);border-radius:12px;overflow:hidden;min-height:min(64svh,640px);cursor:zoom-in;touch-action:none}
+.mcar{position:absolute;inset:6%;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--z,1));transition:transform .2s ease-out;mix-blend-mode:multiply;display:grid;place-items:center}
+.mcar img{width:100%;height:100%;object-fit:contain}
+.minfo h2{font-size:clamp(26px,2.6vw,38px);margin-top:16px}
+.minfo .note{font-size:17px;color:#3b3d40;margin-top:16px}
+.minfo .credit{font-size:14px;color:var(--mute);margin-top:16px}
+.minfo .same{font-size:14px;color:var(--mute);margin-top:8px}
+.acc{margin-top:28px;border-top:1px solid var(--grey2);border-bottom:1px solid var(--grey2)}
+.acc>button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:16px 0;font-weight:600;box-sizing:border-box}
+.acc>button::after{content:"+";font-weight:400;font-size:20px;line-height:1}
+.acc>button[aria-expanded=true]::after{content:"−"}
+.acc>button:focus-visible{outline:2px solid var(--focus)}
+.memo{padding-bottom:16px}
+.memo label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.memo textarea{width:100%;min-height:96px;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--grey2);border-radius:4px;resize:vertical}
+.memo textarea:focus{border-color:var(--ink);outline:0}
+.memo small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:1000px){.hero .wrap,.intro,.mani{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0}.show{min-height:300px}.mbody{grid-template-columns:minmax(0,1fr)}.mstage{min-height:46svh}.shop{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hl{display:none}header.top .wrap{grid-template-columns:1fr}.brand{justify-self:center}.wings{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:1fr 1fr}.strip .panel:first-child{grid-column:1/-1;aspect-ratio:4/3}.bar{position:static}.find{max-width:none;margin-left:0}}
+@media (max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--grey2)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.stack td:empty{display:none}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap"><b>The 1:64 <span>Museum</span></b><a href="#atrium">Atrium</a><a href="#manifesto">Manifesto</a><a href="#hall">Exhibition hall</a><a href="#hall" data-go="reg">Ledger of joy</a></div></nav>
+<header class="top"><div class="wrap">
+<nav class="hl" aria-label="Main"><a href="#museum">The museum</a><a href="#exhibition">Exhibition</a></nav>
+<a class="brand" href="#top">The 1:64 Museum</a>
+<nav class="hl r" aria-label="More"><a href="#why">Why we collect</a><a href="#archive">Archive</a></nav>
+</div></header>
 
-<header class="atrium band" id="atrium">
+<section class="hero" id="top">
 <div class="wrap">
-<p class="alt">1:64 scale. 100% soul.</p>
+<div>
 <h1>They call them toys. We call them time machines.</h1>
-<p class="sub">A tribute to the 90s kids who never let the spark die. Built for anyone who knows that passion doesn't come with an expiration date at 35.</p>
-<div class="floor" id="floor"><div class="beam"></div></div>
-<div class="tele" id="tele"></div>
+<p class="lede">1:64 scale, 100% soul. A tribute to the 90s kids who never let the spark die, and proof that passion has no expiry date at 35.</p>
+<div class="ctas"><a class="btn pri" href="#exhibition">Enter the exhibition</a><a class="btn" href="#archive">Browse the archive</a></div>
 </div>
-</header>
+<div class="show" id="show" aria-roledescription="carousel" aria-label="Featured exhibits"></div>
+</div>
+</section>
 
-<section class="mani band" id="manifesto">
-<div class="wrap">
-<div class="side">
-<h2>Why we collect</h2>
-<p>Gallery wall, east wing. Visitors are asked not to roll their eyes at the exhibits.</p>
+<nav class="tabs" aria-label="Chapters"><div class="wrap" id="tabs">
+<a href="#museum">The museum</a><a href="#exhibition">Exhibition</a><a href="#why">Why we collect</a><a href="#archive">Collection archive</a><a href="#workshop">Curator's workshop</a>
+</div></nav>
+
+<main>
+<section class="ch" id="museum"><div class="wrap">
+<div class="intro">
+<h2>About the museum</h2>
+<div>
+<p>A private museum of die-cast cars, one shelf at a time. Every exhibit here is a 1:64 scale casting: mainline street icons bought for pocket money, special editions from the Silver Series, and premium Real Riders cars with metal bodies and metal bases.</p>
+<p>The collection is shown the way a car-maker shows its heritage: each car on its own plinth, studio-lit, with a plaque that says what it is and why it matters.</p>
+<a class="more" href="#exhibition">Find out more</a>
 </div>
-<div class="plaque">
-<q>"You're 35. Act your age." "Why are you wasting money on little cars?"</q>
+</div>
+<div class="figs" id="figs"></div>
+<div class="strip" id="strip"></div>
+</div></section>
+
+<section class="ch" id="exhibition" style="padding-top:0"><div class="wrap">
+<div class="intro">
+<h2>The exhibition</h2>
+<div>
+<p>Three wings, one hall. Tour by wing, or search by name or exhibit number. Select any car to inspect it up close: zoom, tilt, and the curator's memory.</p>
+</div>
+</div>
+<div class="wings" id="wings"></div>
+<div class="bar">
+<div class="seg" id="seg" role="group" aria-label="Exhibition wing"></div>
+<label class="find"><input id="q" type="search" placeholder="Search name or exhibit number" aria-label="Search exhibits" autocomplete="off"></label>
+</div>
+<p class="count num" id="count"></p>
+<div class="grid" id="gallery"></div>
+<p class="empty" id="empty" hidden>No exhibits match that search. Try a shorter name or an exhibit number.</p>
+</div></section>
+
+<section class="ch night" id="why"><div class="wrap mani">
+<div>
+<h2>Why we collect</h2>
+<blockquote>"You're 35. Act your age." "Why are you wasting money on little cars?"</blockquote>
+<div class="panel" id="whyPic"></div>
+</div>
+<div class="body">
 <p>Every adult collector has heard it. The raised eyebrow at the checkout. The friend who asks, with real concern, whether you know these are for kids. And a mother's eternal refrain, delivered with love and absolute conviction, about money spent on little cars.</p>
 <p>Here is the answer. In a world of bills, deadlines and adult responsibilities, holding a heavy die-cast casting takes you straight back to 1998: living-room carpet racetracks, pocket-money dreams, and pure, unfiltered wonder. Nothing else in a grown-up week does that for the price of a coffee.</p>
-<p>Every car on this wall is an affordable piece of engineering art. A Miura you will never drive, a Superbird you will never see in the wild, a Le Mans winner you can hold in one hand. Collecting them is not refusing to grow up. It is refusing to let go of the part of you that first fell in love with machines.</p>
+<p>Every car in this museum is an affordable piece of engineering art. A Miura you will never drive, a Superbird you will never see in the wild, a Le Mans winner you can hold in one hand. Collecting them is not refusing to grow up. It is refusing to let go of the part of you that first fell in love with machines.</p>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="hall band" id="hall">
-<div class="wrap">
-<h2>The Stuttgart exhibition hall</h2>
-<p class="intro">Tour by wing, or search by name or exhibit number. Select any car for inspection mode: spotlight, zoom, a turntable you can tilt, and the curator's memory.</p>
-<div class="bar">
-<div class="wings" id="wings" role="group" aria-label="Exhibition wing"></div>
-<label class="search"><input id="q" type="search" placeholder="Search name or exhibit number" aria-label="Search exhibits" autocomplete="off"></label>
-<div class="view" role="group" aria-label="View"><button id="vGal" aria-pressed="true">Museum gallery</button><button id="vReg" aria-pressed="false">Archive registry</button></div>
+<section class="ch" id="archive"><div class="wrap">
+<div class="intro">
+<h2>The collection archive</h2>
+<div>
+<p>The registry behind the exhibition: every car exactly as catalogued, with its exhibit number, tier and duplicate flag. Sort any column; select a row to inspect the car.</p>
 </div>
-<p class="count" id="count"></p>
-<div id="gallery" class="grid"></div>
-<div id="registry" class="scroll" hidden>
-<table class="stack"><thead><tr><th><button data-k="s">S.No <span></span></button></th><th><button data-k="t">Type <span></span></button></th><th><button data-k="n">Car name <span></span></button></th><th><button data-k="d">Duplicate <span></span></button></th><th>Same casting as</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
-<p class="empty" id="empty" hidden>No exhibits match that search. Try a shorter name or an exhibit number.</p>
+<div class="abar">
+<div class="seg" id="aseg" role="group" aria-label="Archive tier"></div>
+<label class="find"><input id="aq" type="search" placeholder="Search the archive" aria-label="Search the archive" autocomplete="off"></label>
 </div>
-</section>
+<div class="scroll"><table class="stack"><thead><tr><th><button data-k="s">S.No <span></span></button></th><th><button data-k="t">Type <span></span></button></th><th><button data-k="n">Car name <span></span></button></th><th><button data-k="d">Duplicate <span></span></button></th><th>Same casting as</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
 
-<footer class="band"><div class="wrap">
+<section class="ch" id="workshop" style="padding-top:0"><div class="wrap">
+<div class="intro">
+<h2>Curator's workshop</h2>
+<div><p>Every collection has work in progress. These exhibits are waiting for a better photograph, a confirmed fact, or a decision about the spare copy.</p></div>
+</div>
+<div class="shop" id="shop"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
 <div><b>The 1:64 Museum</b><br>A private collection, catalogued with care.</div>
-<div>Photographs: Hot Wheels Wiki contributors, <a href="https://hotwheels.fandom.com" style="color:inherit">hotwheels.fandom.com</a> (CC BY-SA).<br>Gold-marked notes are curator guesses, to be verified.</div>
+<div>Photographs: Hot Wheels Wiki contributors, <a href="https://hotwheels.fandom.com">hotwheels.fandom.com</a> (CC BY-SA). Notes marked as a curator's guess are still to be verified.</div>
+<a href="#top">Back to top ↑</a>
 </div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
 <div class="mtop"><span class="no" id="mNo"></span>
 <button class="ib" id="zOut" aria-label="Zoom out">−</button><button class="ib" id="zIn" aria-label="Zoom in">+</button>
 <button class="ib" id="prev" aria-label="Previous exhibit">←</button><button class="ib" id="next" aria-label="Next exhibit">→</button>
-<button class="ib" id="close" aria-label="Close inspection">Close</button></div>
-<div class="mstage" id="mStage"><div class="mwrap"><div class="mcar" id="mCar"></div></div></div>
-<div class="mplaque">
-<div class="row" id="mBadges"></div>
-<h3 id="mName"></h3>
-<p id="mNote"></p>
+<button class="ib" id="close" aria-label="Close">✕</button></div>
+<div class="mbody">
+<div class="mstage" id="mStage"><div class="mcar" id="mCar"></div></div>
+<div class="minfo">
+<div class="tags" id="mTags"></div>
+<h2 id="mName"></h2>
+<p class="note" id="mNote"></p>
+<p class="same" id="mSame"></p>
 <p class="credit" id="mCredit"></p>
-<div class="row" style="margin-top:14px"><button class="ib toggle" id="memT" aria-pressed="false">Curator's memory</button></div>
-<div class="memo" id="memo">
-<label for="m1">Where and when it joined the collection</label><textarea id="m1" placeholder="The shop, the city, the year. Was it hunted for weeks or found by accident on a Tuesday?"></textarea>
+<div class="acc"><button id="memT" aria-expanded="false" aria-controls="memo">Curator's memory</button>
+<div class="memo" id="memo" hidden>
+<label for="m1">Where and when it joined the collection</label><textarea id="m1" placeholder="The shop, the city, the year. Hunted for weeks, or found by accident on a Tuesday?"></textarea>
 <label for="m2">Why this one</label><textarea id="m2" placeholder="The poster on the wall, the game, the film, the 1998 memory it brings back."></textarea>
-<small>Your notes save in this browser only, as you type.</small>
+<small>Notes save in this browser only, as you type.</small>
+</div></div>
 </div>
 </div>
 </div>
 
 <script src="img/photos.js"></script>
+<script src="collection.js"></script>
 <script>
 {
-// [S.No, tier (M Mainline, S Silver Series, P Premium), name as catalogued, duplicate flag, body, note, 1 = curator guess]
-const D=[
-[1,"P","Combat Jet Striker","","a","The hall's only aircraft. Proof the vault keeps no fixed rules about wheels.",0],
-[2,"M","Track Dwagon","","r","A dragon-styled Hot Wheels fantasy casting, from the brand's long line of creature cars.",1],
-[3,"M","Dimachinni Veloce","","s","A Hot Wheels original: an Italian-flavoured supercar with no real-world twin.",0],
-[4,"M","Vw T3 Custom-White","","v","The T3 (1979 to 1992) was the last rear-engined VW Transporter. This one wears the lowered custom look.",0],
-[5,"M","Speed Bump","","r","A low, wide Hot Wheels original named with a wink.",1],
-[6,"M","Mo-Stash","","r","A Hot Wheels original whose grille appears to be growing a moustache.",1],
-[7,"M","87 Audi Quattro","","h","The Quattro made all-wheel drive a rally weapon; Audi took the WRC makes' title in 1982 and 1984.",0],
-[8,"M","Kick Kart","","k","A Hot Wheels kart: an engine, four wheels and very little else.",1],
-[9,"M","Custom ‘53 Chevy","","c","Early-50s Chevrolets are a favourite base for lowered, smoothed lead-sled customs.",0],
-[10,"M","Honda S800 Racing","","c","Honda's S800 (1966 to 1970) revved past 8,000 rpm from under 800 cc.",0],
-[11,"M","Loopster","","r","A Hot Wheels original shaped for the loop, built to stay planted upside down.",1],
-[12,"M","Bumblebee","","m","The Autobot scout, best known in Chevrolet Camaro form since the 2007 film.",0],
-[13,"M","Hi-Roller Ii","","j","Sequel to the Hi-Roller, a jacked-up Hot Wheels original.",1],
-[14,"M","Monster High Ghoul Mobile","","r","A crossover from Monster High, another of Mattel's own toy lines.",0],
-[15,"M","Retro-Active","","r","A Hot Wheels original mixing old-school hot rod cues with modern lines.",1],
-[16,"M","‘83 Chevy Silverado","","t","From the square-body C/K generation (1973 to 1987), now a cult classic.",0],
-[17,"P","‘92 Jeep Wrangler Sahara","","j","The YJ Wrangler (1987 to 1995), the one with rectangular headlights.",0],
-[18,"M","Batman-Arkham Knight Batmobile Blue","","x","From Rocksteady's 2015 game, the first in the Arkham series where you could drive the Batmobile.",0],
-[19,"M","Batman-Arkham Knight Batmobile Black","","x","Same tank-like Arkham Knight Batmobile, in the colour Gotham expects.",0],
-[20,"M","‘98 Subaru Impreza 228-Sti Version","","h","The 22B STi: 400 were sold in Japan to celebrate Subaru's WRC titles.",0],
-[21,"M","Pontiac Aztek Custom","","j","Once mocked, now cult. The Aztek found redemption as Walter White's car in Breaking Bad.",0],
-[22,"M","Side Burn","","r","A Hot Wheels original with exhausts running down its flanks.",1],
-[23,"M","Hako Type D","","v","'Hako' means box in Japanese, and the shape agrees.",1],
-[24,"M","Lil Roar","","r","A pint-sized Hot Wheels original with big-engine attitude.",1],
-[25,"M","Dragtor","","r","Half drag racer, half tractor, exactly as the name promises.",1],
-[26,"P","Ninja Turtles Party Wagon","","v","The Turtles' armoured van, an icon of late-80s Saturday mornings.",0],
-[27,"M","Alfa Romeo Gtv6 3.0","","c","The GTV6 won the European Touring Car Championship four years running, 1982 to 1985.",0],
-[28,"M","‘91 Mazda Mz-5 Miata","","c","The NA MX-5 Miata revived the light, affordable roadster and became the best-selling two-seat sports car.",0],
-[29,"M","Dodge Van","","v","A 70s-style custom Dodge van, straight out of the shag-carpet era.",0],
-[30,"M","Kobra Red Open Top","","c","A red roadster with the top down.",1],
-[31,"M","Drift N Break","","r","A Hot Wheels original built for sliding sideways.",1],
-[32,"M","‘62 Corvette Gasser","","m","Gassers raise the nose to shift weight rearward at launch. This one does it to a C1 Corvette.",0],
-[33,"M","‘62 Corvette Gasser","Yes","m","Gassers raise the nose to shift weight rearward at launch. This one does it to a C1 Corvette.",0],
-[34,"M","‘62 Corvette Gasser","Yes","m","Gassers raise the nose to shift weight rearward at launch. This one does it to a C1 Corvette.",0],
-[35,"M","Rink Racer","","v","An ice resurfacer reimagined as a racer.",1],
-[36,"M","Ravenger S/T","","m","A Hot Wheels original with muscle-car proportions.",1],
-[37,"M","Maserati Shamal","","c","Only 369 were built (1990 to 1996), each with a 3.2-litre twin-turbo V8.",0],
-[38,"M","Ferrari Sf90 Stradale","","s","Ferrari's first series-production plug-in hybrid, with 986 hp.",0],
-[39,"M","‘71 Lamborghini Miura Sv","","s","The Miura popularised the mid-engined supercar; the SV was its final form.",0],
-[40,"M","Gordon Murray Automotive T.50S","","s","The track-only T.50s Niki Lauda; just 25 were planned.",0],
-[41,"M","Porsche 911 Carrera Clip","","c","The 911 has kept its rear-engined layout since 1963.",0],
-[42,"M","Czinger 21C","","s","Built with 3D-printed structures and tandem seating, driver up front.",0],
-[43,"M","Vw T3 Custom-Brown","","v","The T3 (1979 to 1992) was the last rear-engined VW Transporter. This one wears the lowered custom look.",0],
-[44,"M","Megane Trophy","","s","Renault's one-make racer: a mid-engined V6 coupé that shares little but its name with the hatchback.",0],
-[45,"M","Bullet Proof","","x","An armoured Hot Wheels original.",1],
-[46,"M","Nissian Silvia S15","","c","The last Silvia (1999 to 2002), and a drift-scene favourite.",0],
-[47,"M","2018 Copo Camaro","","m","A factory drag car, built in small numbers and not street legal.",0],
-[48,"M","Nissan 300Zx Tt","","s","The Z32 twin-turbo made about 300 hp in 1990.",0],
-[49,"M","The Vanster","","v","A Hot Wheels original van with a monster stance.",1],
-[50,"M","Honda Motocompo","","b","A folding scooter from 1981, designed to fit in the boot of the Honda City.",0],
-[51,"M","Batman & Robin Batmobile","","x","From the 1997 film, all tall fins and glowing intakes.",0],
-[52,"M","’67 Austin Mini Van","","h","The Mini's commercial cousin, on a longer wheelbase.",0],
-[53,"M","’95 Mazda Rx-7 Drift","","s","The FD RX-7's twin-rotor engine used sequential turbos.",0],
-[54,"M","Disney Steamboat","","r","Inspired by Steamboat Willie (1928), Mickey Mouse's debut in sound.",0],
-[55,"M","1978 Dodge Li’L Red Express Truck","","t","Thanks to a loophole for trucks, it was one of the quickest American vehicles of 1978.",0],
-[56,"M","Shelby Cobra Daytona Coupe ( Blue )","","c","Built to beat Ferrari; it won the GT class at Le Mans in 1964.",0],
-[57,"P","‘17 Ford Gt","","s","Won its class at Le Mans in 2016, fifty years after the GT40's 1966 victory.",0],
-[58,"P","2008 Mercedes-Benz Clk 63 Amg Black Series","","c","Derived from the CLK 63 AMG that served as the 2006 Formula 1 safety car.",0],
-[59,"P","‘98 Toyota Altezza","","c","Sold outside Japan as the Lexus IS 200.",0],
-[60,"P","‘71 Porsche 911","","c","An early F-series 911, from the original 1964 to 1973 generation.",0],
-[61,"P","Hw Tour Bus","","u","A tour bus for the road crew of a band that never stops touring.",1],
-[62,"P","2024 Toyota Tacoma Trd Pro","","t","The fourth-generation Tacoma, new for the 2024 model year.",0],
-[63,"P","Maserati Mc20","","s","Powered by Nettuno, Maserati's first in-house engine in decades.",0],
-[64,"M","Cruise Bruiser","","j","A Hot Wheels original built tall and tough.",1],
-[65,"M","Hot Wheengs","","r","A Hot Wheels original with a pun in its name.",1],
-[66,"M","Slide-Burn","","r","A Hot Wheels original made for sideways entries.",1],
-[67,"M","Slide-Burn","Yes","r","A Hot Wheels original made for sideways entries.",1],
-[68,"M","Alfa Romeo Giulia Ti Super","","c","The 1960s saloon Alfa sold as 'the family car that wins races'.",0],
-[69,"M","Mid Mill","","r","A Hot Wheels original with its engine where the passenger should be.",1],
-[70,"M","Terra-Tracktyl","","j","A Hot Wheels original built for terrain no road reaches.",1],
-[71,"M","Flippin Fast","","r","A Hot Wheels original designed to flip and keep going.",1],
-[72,"M","’68 Lotus Type 49","","f","The 49 introduced the Cosworth DFV, which went on to win 155 Grands Prix.",0],
-[73,"M","Renault Espace F1","","v","A minivan with a Williams F1 V10 behind the front seats, built in 1994.",0],
-[74,"M","’70 Plymouth Superbird","","m","Its pointed nose and towering wing were built for NASCAR superspeedways.",0],
-[75,"M","Futurismo","","s","A Hot Wheels original in Italian futurist styling.",1],
-[76,"M","Monteracer","","s","A Hot Wheels original with continental racing lines.",1],
-[77,"M","Toyota Gr68 Cup","","c","The GR86 Cup car, Toyota's one-make race series machine.",0],
-[78,"M","Mazda Rx-3","","c","The rotary Savanna that ended the Skyline GT-R's famous touring-car win streak in 1971.",0],
-[79,"M","Porsche 911 Carrera Cup","","c","The Carrera Cup has been Porsche's one-make proving ground since 1990.",0],
-[80,"M","Porsche 911 Carrera Cup","Yes","c","The Carrera Cup has been Porsche's one-make proving ground since 1990.",0],
-[81,"M","Kowloon’D Hypervan","","v","A Hong Kong-flavoured Hot Wheels original van.",1],
-[82,"M","’17 Ford F-150 Raptor","","t","This generation swapped the V8 for a high-output 3.5-litre twin-turbo V6.",0],
-[83,"M","Maserati Shamal","Yes","c","Only 369 were built (1990 to 1996), each with a 3.2-litre twin-turbo V8.",0],
-[84,"M","Dune It Up","","r","A Hot Wheels dune buggy.",1],
-[85,"M","Crescendo","","s","A Hot Wheels original whose name suggests it only gets louder.",1],
-[86,"M","Speed Driver","","s","A Hot Wheels original built for straight-line speed.",1],
-[87,"M","Flippin Fast","Yes","r","A Hot Wheels original designed to flip and keep going.",1],
-[88,"M","’62 Corvette Gasser","","m","Gassers raise the nose to shift weight rearward at launch. This one does it to a C1 Corvette.",0],
-[89,"M","Vespa 90 Ss Super Sprint ( 1966)","","b","The racing-bred 90 SS, with a dummy tank between the rider's knees.",0],
-[90,"M","Twin Dorado","","r","A Hot Wheels original; the name hints at twin engines.",1],
-[91,"M","Bugatti Bolide","","s","Track-only Bugatti built around the 8.0-litre W16; 40 were planned.",0],
-[92,"M","Aston Martin Dbb4Gt High-Speed Edition","","c","The DB4 GT (1959) was the lighter, shorter-wheelbase racing DB4.",0],
-[93,"M","Lb-Silhoutte Works Gt Nissan 35Gt-Rr Ver.2","","s","Liberty Walk's widebody take on the R35 GT-R.",0],
-[94,"M","Ford Mustang Dark Horse ( Blue)","","m","500 hp: the most powerful Coyote V8 Mustang at its 2024 launch.",0],
-[95,"M","Rink Racer","Yes","v","An ice resurfacer reimagined as a racer.",1],
-[96,"M","Sand Burner","","r","A Hot Wheels original for the dunes.",1],
-[97,"M","Street Wiener","","r","A hot dog on wheels.",1],
-[98,"M","Custom ’18 Ford Mustang Gt","","m","The S550 generation, the first Mustang sold officially worldwide.",0],
-[99,"M","Porsche 904 Carrera Gts","","c","One of the first production cars with a fibreglass body bonded to its chassis.",0],
-[100,"M","Buns Of Steel","","r","A Hot Wheels original that appears to be a burger.",1],
-[101,"M","King Kuda","","m","An early Hot Wheels original (1970), built on the Plymouth Barracuda.",0],
-[102,"M","Dodge Charger Drift","","m","A widebody Charger set up to go sideways.",1],
-[103,"M","Deora Iii","","t","Third in a line that began with the 1968 Deora, one of the original Sweet 16.",0],
-[104,"M","Ford Escort","","h","The Escort was a force in British rallying through the 1970s.",0],
-[105,"M","Arrow Dynamic","","s","A Hot Wheels original shaped like its name.",1],
-[106,"M","Drift-Ender","","r","A Hot Wheels original built for drifting.",1],
-[107,"M","Monster Dairy Delivery","","v","A milk float with a monster-sized engine.",1],
-[108,"M","Long Bloc","","r","A Hot Wheels original with a very long engine.",1],
-[109,"M","Gotta Go","","r","A Hot Wheels original that is, in fact, a toilet on wheels.",1],
-[110,"M","’90 Honda Civic Ef","","h","The fourth-generation Civic, a staple of 90s tuner culture.",0],
-[111,"M","Stockar","","c","A Hot Wheels stock-car original.",1],
-[112,"M","Mercedes Benz 500 E","","c","Partly hand-assembled by Porsche in Zuffenhausen.",0],
-[113,"M","Bmw 2002","","c","The car that built BMW's sports-saloon reputation (1968 to 1976).",0],
-[114,"P","2021 Bmw M5","","c","The F90 M5 was the first M5 with all-wheel drive.",0],
-[115,"P","Nissan 240Sx (S14)","","c","North America's Silvia, much loved by drifters.",0],
-[116,"P","Back To The Future Time Machine 1955","","s","The DeLorean as it appears in 1955, rigged for the clock-tower lightning strike.",0],
-[117,"P","2016 Ford Gt Race/Course","","s","The GT race car won the GTE Pro class at Le Mans in 2016.",0],
-[118,"P","2021 Toyota Gr Supra","","c","The A90 Supra, developed alongside the BMW Z4.",0],
-[119,"P","1970 Custom Plymouth Roadrunner","","m","Plymouth paid Warner Bros. for the name and the beep-beep horn.",0],
-[120,"P","60Yr-‘65 Ford Mustang 2+2 Fastback","","m","From a set marking the Mustang's 60th year; the fastback joined the range for 1965.",0],
-[121,"P","60Yr-‘84 Ford Mustang Sv0","","m","The SVO: a turbocharged four-cylinder Mustang from Ford's Special Vehicle Operations.",0],
-[122,"P","60Yr-‘18 Ford Mustang Rtr Spec 5","","m","Vaughn Gittin Jr.'s RTR package for the modern Mustang.",0],
-[123,"P","60Yr-‘69 Ford Mustang Boss 302","","m","Built to qualify the Mustang for Trans-Am racing.",0],
-[124,"P","60Yr-‘71 Ford Mustang Mach 1","","m","The big '71 Mustang, a Bond car in Diamonds Are Forever.",0],
-[125,"P","57Yr-Custom ‘68 Camaro","","m","The Custom Camaro was among the original 1968 Sweet 16; 57Yr marks Hot Wheels' 57th year.",0],
-[126,"P","57Yr-Shelby Cobra 427 S/C","","c","The semi-competition Cobra; only about 30 were sold for the road.",0],
-[127,"P","57Yr- Mod Speeder","","r","A Hot Wheels original speedster.",1],
-[128,"M","Mazda Rx-3","Yes","c","The rotary Savanna that ended the Skyline GT-R's famous touring-car win streak in 1971.",0],
-[129,"M","Jaguar Xjc V12 Coupe","","c","The pillarless two-door XJ, built only from 1975 to 1978.",0],
-[130,"M","2013 Srt Viper","","s","Briefly sold under the SRT name before returning to Dodge.",0],
-[131,"M","Lamborghini Huracan Sterrato","","s","A lifted, off-road Huracán; 1,499 were built.",0],
-[132,"M","‘89 Mercedes-Benz 560 Sec Amg","","c","From AMG's independent years, a decade before Mercedes-Benz took control in 1999.",0],
-[133,"M","Jaguar Xjc V12 Coupe - Duplicate","","c","The pillarless two-door XJ, built only from 1975 to 1978.",0],
-[134,"M","Czinger 21C - Duplicate","","s","Built with 3D-printed structures and tandem seating, driver up front.",0],
-[135,"M","Porsche 911 Turbo Cabriolet","","c","Porsche's first Turbo Cabriolet arrived in 1987.",0],
-[136,"M","’96 Dogde Viper Gts","","s","The double-bubble Viper coupé; the GTS-R won its class at Le Mans three years running.",0],
-[137,"M","Rodger Dodger 2.0","","m","A modern reboot of the 1974 Rodger Dodger, a blown Dodge Charger.",0],
-[138,"M","Ford Gt","","s","Ford's carbon-tubbed supercar, born to win Le Mans again.",0],
-[139,"M","Skull Shaker","","r","A Hot Wheels original with a skull for a cabin.",1],
-[140,"M","El Segundo Rallye","","h","Named for El Segundo, California, home of Mattel's headquarters.",0],
-[141,"M","’20 Dodge Charger Hellcat","","m","A four-door family sedan with a 707 hp supercharged Hemi.",0],
-[142,"M","Ferrari Sf90 Stradale","Yes","s","Ferrari's first series-production plug-in hybrid, with 986 hp.",0],
-[143,"M","Bmw 635 Csi","","c","The E24 'shark nose' coupé.",0],
-[144,"M","’67 Shelby Gt500","","m","The car that played Eleanor in Gone in 60 Seconds (2000).",0],
-[145,"M","Rrroadster","","r","A Hot Wheels original roadster, three Rs for the sound it makes.",1],
-[146,"M","Ford Mustang Gtd","","s","The first American production car to lap the Nürburgring in under seven minutes.",0],
-[147,"M","Limited Grip","","r","A Hot Wheels original built for drifting.",1],
-[148,"M","Renault Espace F1","Yes","v","A minivan with a Williams F1 V10 behind the front seats, built in 1994.",0],
-[149,"M","Volvo 240 Drift Wagon","","w","The boxy Swedish estate, reinvented as a drift build.",0],
-[150,"M","Ferrari 365 Gtb4 Competizione","","c","The Daytona in racing trim, a GT-class winner at Le Mans.",0],
-[151,"M","‘73 Honda Civic Custom","","h","The first-generation Civic, which arrived just as the 1973 oil crisis hit.",0],
-[152,"M","Track Dwagon - White","","r","A dragon-styled Hot Wheels fantasy casting, here in white.",1],
-[153,"M","‘67 Shelby Gr500","","m","The car that played Eleanor in Gone in 60 Seconds (2000).",0],
-[154,"P","‘67 Porsche 911 R","","c","About 20 were built: a stripped racing 911 weighing around 800 kg.",0],
-[155,"P","Quadra Turbo-R V-Tech","","m","Night City muscle, straight out of Cyberpunk 2077.",0],
-[156,"M","’59 Chevy Impala","","c","Famous for its batwing fins, and a lowrider icon.",0],
-[157,"M","Classic ’55 Nomad","","w","Chevy's two-door sport wagon (1955 to 1957).",0],
-[158,"M","2017 Camaro ZLI","","m","The ZL1: 650 hp from a supercharged LT4 V8.",0],
-[159,"P","Muscle and Blown","","r","A muscle hot rod with a supercharger through the hood.",1],
-[160,"M","’33 Ford Lo Boy","","r","Early-30s Fords are the foundation of American hot rodding.",0],
-[161,"S","Batmobile","","x","The Dark Knight's ride, in Silver Series dress.",0],
-[162,"S","Cockney Cab || / Cabine","","v","A Hot Wheels take on the London taxi.",0],
-[163,"S","Time Attaxi","","c","A taxi built for time-attack racing.",1],
-[164,"S","Drift Rod / Bolide De Derapage","","r","A Hot Wheels original rod built to drift.",1],
-[165,"S","Rip Rod/ Boldie","","j","A Hot Wheels original off-road rod.",1],
-[166,"M","Alfa Romeo Giulia Ti Super","","c","The 1960s saloon Alfa sold as 'the family car that wins races'.",0],
-[167,"M","1972 Datsun Sunny Coupe","","h","The B110 Sunny, a giant-killer in small-car racing.",0],
-[168,"M","Lotus Cortina","","c","A family Ford with a Lotus twin-cam; Jim Clark raced one.",0],
-[169,"P","EL Segundo Coupe","","c","Another nod to El Segundo, Mattel's home town.",0],
-[170,"M","Lucid Air","","c","An electric saloon rated at over 500 miles of range.",0],
-[171,"M","’96 Dodge Viper GTS","","s","The double-bubble Viper coupé; the GTS-R won its class at Le Mans three years running.",0]
-].map(r=>({s:r[0],t:r[1],n:r[2],dup:r[3]==="Yes",b:r[4],note:r[5],g:r[6]}));
-
+const D=(window.COLLECTION||[]).map(r=>({s:r[0],t:r[1],n:r[2],dup:r[3]==="Yes",note:r[5],g:r[6]}));
 const TIER={M:"Mainline",S:"Silver Series",P:"Premium"};
-const WINGS=[["all","All exhibits"],["M","Mainline wing"],["S","Silver Series pavilion"],["P","Premium vault"]];
-// Possible spelling variants of the same casting, linked (names are kept exactly as catalogued)
+const WING={M:["Mainline wing","The street icons"],S:["Silver Series pavilion","Special editions"],P:["Premium vault","Real Riders, metal and metal"]};
 const ALIAS={153:144,136:171};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=c=>ALIAS[c.s]?key(D.find(x=>x.s===ALIAS[c.s])):c.n.toLowerCase().replace(/[‘’'`]/g,"").replace(/\s*-\s*duplicate$/,"").replace(/\s+/g," ").trim();
 const groups={};D.forEach(c=>{(groups[key(c)]||(groups[key(c)]=[])).push(c.s)});
 D.forEach(c=>{c.same=groups[key(c)].filter(x=>x!==c.s);c.nameDup=/duplicate$/i.test(c.n)});
-
 const no=s=>String(s).padStart(3,"0");
-// Photos: img/photos.js sets window.PHOTOS = {"S.No": {"file": "...", "page": "wiki page title"}}
-const PH=Object.assign({},window.PHOTOS||{});
-// Wiki matches that show a different car: hidden. Close relatives: shown, labelled in inspection mode.
-[1,12,16,41].forEach(s=>delete PH[s]);
-const APPROX=new Set([20,79,80,119,126,161]);
-function photo(c,eager){const p=PH[c.s];
-if(!p||!p.file)return `<div class="ph"><div class="pend"><div><b>${no(c.s)}</b>Photograph pending</div></div></div>`;
-return `<div class="ph"><img src="img/${encodeURI(p.file)}" alt="${esc(c.n)}" ${eager?"":'loading="lazy"'} decoding="async" onerror="this.parentNode.innerHTML='<div class=pend><div>Photograph unavailable</div></div>'"></div>`}
-// Telemetry
-const cnt=t=>D.filter(c=>c.t===t).length;
-const flagged=D.filter(c=>c.dup||c.nameDup).length;
-document.getElementById("tele").innerHTML=[
-[D.length,"Cars exhibited"],[cnt("M"),"Mainline"],[cnt("S"),"Silver Series"],[cnt("P"),"Premium"],[Object.keys(groups).length,"Distinct castings"],[flagged,"Marked duplicates"],["∞","ROI in pure joy: priceless","joy"]
-].map(([v,l,k])=>`<div class="${k||""}"><b>${v}</b><span>${l}</span></div>`).join("");
-const featured=[60,57,116,154,58,117].map(s=>D.find(c=>c.s===s)).filter(c=>PH[c.s]&&PH[c.s].file);
-const feat=(featured.length>=3?featured:D.filter(c=>c.t==="P"&&PH[c.s]&&PH[c.s].file)).slice(0,3);
-document.getElementById("floor").insertAdjacentHTML("beforeend",feat.map(c=>`<button class="ped" data-s="${c.s}" aria-label="Inspect exhibit ${c.s}, ${esc(c.n)}">${photo(c,1)}<div class="lab">${esc(c.n)}<span>${no(c.s)}</span></div></button>`).join(""));
-document.getElementById("floor").addEventListener("click",e=>{const b=e.target.closest(".ped");if(b)open(+b.dataset.s)});
-// State
-const st={wing:"all",q:"",view:"gal",sk:"s",sd:1};
-try{const sv=JSON.parse(localStorage.getItem("hw-ui")||"{}");Object.assign(st,{wing:sv.wing||"all",view:sv.view||"gal"})}catch(e){}
-const save=()=>{try{localStorage.setItem("hw-ui",JSON.stringify({wing:st.wing,view:st.view}))}catch(e){}};
 const $=id=>document.getElementById(id);
-function list(){const q=st.q.trim().toLowerCase().replace(/^#/,"");
-return D.filter(c=>(st.wing==="all"||c.t===st.wing)&&(!q||c.n.toLowerCase().includes(q)||String(c.s)===q||no(c.s).includes(q)&&/^\d+$/.test(q)))}
-function badges(c){return `<span class="tier t-${c.t}">${TIER[c.t]}</span>`}
-function dupTag(c){return c.dup?`<span class="dup">Duplicate</span>`:c.nameDup?`<span class="dup">Duplicate (named)</span>`:""}
-function renderWings(){$("wings").innerHTML=WINGS.map(([k,l])=>`<button data-w="${k}" aria-pressed="${st.wing===k}">${l}<small>${k==="all"?D.length:cnt(k)}</small></button>`).join("")}
-function render(){const L=list();
-$("count").textContent=`${L.length} of ${D.length} exhibits on view`;
-$("empty").hidden=L.length>0;
-$("gallery").hidden=st.view!=="gal";$("registry").hidden=st.view!=="reg";
-$("vGal").setAttribute("aria-pressed",st.view==="gal");$("vReg").setAttribute("aria-pressed",st.view==="reg");
-if(st.view==="gal"){
-$("gallery").innerHTML=L.map(c=>`<button class="card" data-s="${c.s}" aria-label="Inspect exhibit ${c.s}, ${esc(c.n)}"><div class="stage">${photo(c)}</div><div class="spec"><div class="top"><span class="no">Exhibit ${no(c.s)}</span>${badges(c)}</div><h3>${esc(c.n)}</h3>${dupTag(c)}<p>${c.g?"<i>Curator's guess: </i>":""}${esc(c.note)}</p></div></button>`).join("");
-}else{
-const k=st.sk,d=st.sd,R=[...L].sort((a,b)=>{const va=k==="s"?a.s:k==="t"?TIER[a.t]:k==="d"?(a.dup||a.nameDup?0:1):a.n.toLowerCase(),vb=k==="s"?b.s:k==="t"?TIER[b.t]:k==="d"?(b.dup||b.nameDup?0:1):b.n.toLowerCase();return(va<vb?-1:va>vb?1:a.s-b.s)*d});
-$("rows").innerHTML=R.map(c=>`<tr data-s="${c.s}" tabindex="0"><td class="n" data-l="S.No">${c.s}</td><td data-l="Type">${TIER[c.t]}</td><td data-l="Car name">${esc(c.n)}</td><td data-l="Duplicate">${c.dup?"Yes":c.nameDup?"In name":""}</td><td class="n" data-l="Same casting as">${c.same.map(x=>"#"+x).join(", ")}</td></tr>`).join("");
-document.querySelectorAll("th button").forEach(b=>{b.querySelector("span").textContent=b.dataset.k===k?(d>0?"↑":"↓"):""});
-}}
-renderWings();render();
+const byS=s=>D.find(c=>c.s===s);
+// Photos: wrong-car wiki matches hidden; related castings labelled
+const PH=Object.assign({},window.PHOTOS||{});
+const WRONG=[1,12,16,41];WRONG.forEach(s=>delete PH[s]);
+const APPROX=new Set([20,79,80,119,126,161]);
+const has=c=>PH[c.s]&&PH[c.s].file;
+const img=(c,lazy)=>has(c)?`<img src="img/${encodeURI(PH[c.s].file)}" alt="${esc(c.n)}" ${lazy?'loading="lazy"':""} decoding="async">`:`<div class="pend"><b>${no(c.s)}</b>Photograph pending</div>`;
+const tag=c=>`<span class="tag t-${c.t}">${TIER[c.t]}</span>`;
+const dupTag=c=>c.dup?`<span class="tag dupt">Duplicate</span>`:c.nameDup?`<span class="tag dupt">Duplicate (named)</span>`:"";
+const cnt=t=>D.filter(c=>c.t===t).length;
 
-$("wings").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.wing=b.dataset.w;save();renderWings();render()});
-$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
-const top=()=>{if($("count").getBoundingClientRect().top<120)$("count").scrollIntoView({block:"start"})};
-$("vGal").addEventListener("click",()=>{st.view="gal";save();render();top()});
-$("vReg").addEventListener("click",()=>{st.view="reg";save();render();top()});
-document.querySelector("[data-go=reg]").addEventListener("click",()=>{st.view="reg";save();render()});
-document.querySelector("thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;st.sd=st.sk===k?-st.sd:1;st.sk=k;render()});
+// Hero: rotating featured exhibits
+const FEAT=[60,57,116,154,58].map(byS).filter(c=>c&&has(c));
+let hi=0,ht=null;
+$("show").innerHTML=FEAT.map((c,i)=>`<figure class="${i?"":"on"}" aria-hidden="${i?"true":"false"}">${img(c)}</figure>`).join("")+`<figcaption><span id="hcap"></span><span class="dots">${FEAT.map((c,i)=>`<button aria-label="Show ${esc(c.n)}" aria-current="${!i}" data-i="${i}"></button>`).join("")}</span></figcaption>`;
+function hshow(i){hi=i;$("show").querySelectorAll("figure").forEach((f,j)=>{f.classList.toggle("on",j===i);f.setAttribute("aria-hidden",j!==i)});$("show").querySelectorAll(".dots button").forEach((b,j)=>b.setAttribute("aria-current",j===i));const c=FEAT[i];$("hcap").textContent=c?`Exhibit ${no(c.s)} · ${c.n}`:""}
+hshow(0);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calm&&FEAT.length>1)ht=setInterval(()=>hshow((hi+1)%FEAT.length),6000);
+$("show").addEventListener("click",e=>{const b=e.target.closest(".dots button");if(b){clearInterval(ht);hshow(+b.dataset.i);return}if(e.target.closest("figure"))open(FEAT[hi].s)});
+
+// Key figures and image strip
+const flagged=D.filter(c=>c.dup||c.nameDup).length;
+$("figs").innerHTML=[[D.length,"cars on exhibit"],[Object.keys(groups).length,"distinct castings"],[cnt("M"),"Mainline"],[cnt("S"),"Silver Series"],[cnt("P"),"Premium"],["∞","ROI in pure joy"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+$("strip").innerHTML=[39,74,91].map(byS).map(c=>`<button class="panel" style="border:0;cursor:pointer" data-s="${c.s}" aria-label="Inspect ${esc(c.n)}">${img(c,1)}</button>`).join("");
+$("strip").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)open(+b.dataset.s)});
+const why=byS(74);$("whyPic").innerHTML=img(why,1);
+
+// Wings
+const WREP={M:39,S:161,P:60};
+$("wings").innerHTML=["M","S","P"].map(t=>{const c=byS(WREP[t]);return `<button class="wing" data-w="${t}"><span class="panel">${img(c,1)}</span><h3>${WING[t][0]}</h3><p>${WING[t][1]} · ${cnt(t)} cars</p><span class="more">Explore the wing</span></button>`}).join("");
+
+// State
+const st={wing:"all",q:"",aw:"all",aq:"",sk:"s",sd:1};
+try{const sv=JSON.parse(localStorage.getItem("hw-ui")||"{}");if(sv.wing)st.wing=sv.wing}catch(e){}
+const save=()=>{try{localStorage.setItem("hw-ui",JSON.stringify({wing:st.wing}))}catch(e){}};
+const match=(c,w,q)=>{q=q.trim().toLowerCase().replace(/^#/,"");return(w==="all"||c.t===w)&&(!q||c.n.toLowerCase().includes(q)||(/^\d+$/.test(q)&&(String(c.s)===q||no(c.s).startsWith(q))))};
+const list=()=>D.filter(c=>match(c,st.wing,st.q));
+const segs=(id,cur)=>{$(id).innerHTML=[["all","All exhibits",D.length],["M","Mainline",cnt("M")],["S","Silver Series",cnt("S")],["P","Premium",cnt("P")]].map(([k,l,n])=>`<button data-w="${k}" aria-pressed="${cur===k}">${l}<small>${n}</small></button>`).join("")};
+function gallery(){const L=list();segs("seg",st.wing);
+$("count").textContent=`${L.length} of ${D.length} exhibits`;$("empty").hidden=L.length>0;
+$("gallery").innerHTML=L.map(c=>`<button class="card" data-s="${c.s}" aria-label="Inspect exhibit ${c.s}, ${esc(c.n)}"><span class="panel">${img(c,1)}</span><span class="meta"><span class="num">Exhibit ${no(c.s)}</span><span class="tags">${dupTag(c)}${tag(c)}</span></span><h3>${esc(c.n)}</h3><p>${c.g?`<span class="guess">Curator's guess: </span>`:""}${esc(c.note)}</p></button>`).join("")}
+function archive(){segs("aseg",st.aw);const k=st.sk,d=st.sd,v=c=>k==="s"?c.s:k==="t"?TIER[c.t]:k==="d"?((c.dup||c.nameDup)?0:1):c.n.toLowerCase();
+const R=D.filter(c=>match(c,st.aw,st.aq)).sort((a,b)=>{const x=v(a),y=v(b);return(x<y?-1:x>y?1:a.s-b.s)*d});
+$("rows").innerHTML=R.map(c=>`<tr data-s="${c.s}" tabindex="0"><td class="n" data-l="S.No">${c.s}</td><td data-l="Type">${TIER[c.t]}</td><td data-l="Car name">${esc(c.n)}</td><td data-l="Duplicate">${c.dup?"Yes":c.nameDup?"In name":""}</td><td class="n" data-l="Same casting as">${c.same.map(x=>"#"+x).join(", ")}</td></tr>`).join("");
+document.querySelectorAll("th button").forEach(b=>{b.querySelector("span").textContent=b.dataset.k===k?(d>0?"↑":"↓"):""})}
+gallery();archive();
+
+// Workshop
+const pending=D.filter(c=>!has(c)),approx=D.filter(c=>APPROX.has(c.s)),dups=D.filter(c=>c.dup||c.nameDup),guesses=D.filter(c=>c.g);
+const li=L=>`<ul>${L.map(c=>`<li><button data-s="${c.s}"><span>#${c.s}</span>${esc(c.n)}</button></li>`).join("")}</ul>`;
+$("shop").innerHTML=`<div class="box"><h3>Photographs pending</h3><p>${pending.length} exhibits have no confirmed photograph yet. Your own studio shots would be best.</p>${li(pending)}</div>`+
+`<div class="box"><h3>Stand-in photographs</h3><p>${approx.length} exhibits show a closely related casting until a better photograph arrives.</p>${li(approx)}</div>`+
+`<div class="box"><h3>Spare copies</h3><p>${dups.length} exhibits are marked as duplicates, and ${guesses.length} plaques carry a curator's guess still to be checked.</p>${li(dups)}</div>`;
+$("shop").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)open(+b.dataset.s)});
+
+// Events
+const topOf=el=>{if(el.getBoundingClientRect().top<130)el.scrollIntoView({block:"start"})};
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.wing=b.dataset.w;save();gallery();topOf($("count"))});
+$("wings").addEventListener("click",e=>{const b=e.target.closest(".wing");if(!b)return;st.wing=b.dataset.w;save();gallery();$("count").scrollIntoView({block:"start"})});
+$("q").addEventListener("input",e=>{st.q=e.target.value;gallery()});
+$("aseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.aw=b.dataset.w;archive()});
+$("aq").addEventListener("input",e=>{st.aq=e.target.value;archive()});
+document.querySelector("thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sd=st.sk===b.dataset.k?-st.sd:1;st.sk=b.dataset.k;archive()});
 $("gallery").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.s)});
 $("rows").addEventListener("click",e=>{const r=e.target.closest("tr");if(r)open(+r.dataset.s)});
 $("rows").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("tr");if(r)open(+r.dataset.s)}});
 
-// Inspection mode
-let cur=null,z=1,last=null;
+// Anchor tabs follow the reading position
+const tabs=[...document.querySelectorAll("#tabs a")];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id))})},{rootMargin:"-40% 0px -55% 0px"});
+["museum","exhibition","archive","why","workshop"].forEach(id=>spy.observe($(id)));
+
+// Inspection
+let cur=null,z=1,last=null,pool=D;
 const mc=$("mCar"),ms=$("mStage");
-function show(s){cur=D.find(c=>c.s===s);z=1;mc.style.setProperty("--z",1);mc.style.setProperty("--rx","0deg");mc.style.setProperty("--ry","0deg");
-mc.innerHTML=photo(cur,1);const pp=PH[cur.s];$("mCredit").innerHTML=pp&&pp.page?`${APPROX.has(cur.s)?"Closest wiki photo, a related casting: ":"Photo: "}<a href="https://hotwheels.fandom.com/wiki/${encodeURIComponent(pp.page.replace(/ /g,"_"))}">${esc(pp.page)}</a>, Hot Wheels Wiki`:"";$("mNo").textContent=`Exhibit ${no(cur.s)} of ${D.length}`;
-$("mBadges").innerHTML=badges(cur)+dupTag(cur)+(cur.same.length?`<span class="mono" style="font-size:13px;color:var(--mute)">Same casting as ${cur.same.map(x=>"#"+x).join(", ")}</span>`:"");
-$("mName").textContent=cur.n;$("mNote").innerHTML=(cur.g?`<span style="color:#8a6d12">Curator's guess: </span>`:"")+esc(cur.note);
+function show(s){cur=byS(s);z=1;mc.style.setProperty("--z",1);mc.style.setProperty("--rx","0deg");mc.style.setProperty("--ry","0deg");
+mc.innerHTML=img(cur);$("mNo").textContent=`Exhibit ${no(cur.s)} of ${D.length}`;
+$("mTags").innerHTML=tag(cur)+dupTag(cur);$("mName").textContent=cur.n;
+$("mNote").innerHTML=(cur.g?`<span class="guess">Curator's guess: </span>`:"")+esc(cur.note);
+$("mSame").textContent=cur.same.length?`Same casting as ${cur.same.map(x=>"#"+x).join(", ")}`:"";
+const p=PH[cur.s];$("mCredit").innerHTML=p&&p.page?`${APPROX.has(cur.s)?"Stand-in photograph of a related casting: ":"Photograph: "}<a href="https://hotwheels.fandom.com/wiki/${encodeURIComponent(p.page.replace(/ /g,"_"))}">${esc(p.page)}</a>, Hot Wheels Wiki`:"No confirmed photograph yet.";
 let m={};try{m=JSON.parse(localStorage.getItem("hw-mem-"+cur.s)||"{}")}catch(e){}
 $("m1").value=m.a||"";$("m2").value=m.b||""}
-function open(s){last=document.activeElement;show(s);$("modal").classList.add("open");document.body.style.overflow="hidden";$("close").focus()}
+function open(s){last=document.activeElement;const L=list();pool=L.some(c=>c.s===s)?L:D;show(s);$("modal").classList.add("open");document.body.style.overflow="hidden";$("close").focus()}
 function close(){$("modal").classList.remove("open");document.body.style.overflow="";if(last)last.focus()}
-function step(dir){const L=list(),i=L.findIndex(c=>c.s===cur.s),pool=i<0?D:L,j=i<0?D.findIndex(c=>c.s===cur.s):i;show(pool[(j+dir+pool.length)%pool.length].s)}
+function step(d){const i=pool.findIndex(c=>c.s===cur.s);show(pool[(i+d+pool.length)%pool.length].s)}
 const zoom=f=>{z=Math.min(2.4,Math.max(.7,z*f));mc.style.setProperty("--z",z.toFixed(2))};
 $("close").addEventListener("click",close);
 $("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
 $("zIn").addEventListener("click",()=>zoom(1.2));$("zOut").addEventListener("click",()=>zoom(1/1.2));
 ms.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1)},{passive:false});
-ms.addEventListener("pointermove",e=>{const r=ms.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mc.style.setProperty("--ry",(x*50).toFixed(1)+"deg");mc.style.setProperty("--rx",(-y*16).toFixed(1)+"deg")});
+ms.addEventListener("pointermove",e=>{const r=ms.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mc.style.setProperty("--ry",(x*40).toFixed(1)+"deg");mc.style.setProperty("--rx",(-y*12).toFixed(1)+"deg")});
 ms.addEventListener("pointerleave",()=>{mc.style.setProperty("--ry","0deg");mc.style.setProperty("--rx","0deg")});
-$("memT").addEventListener("click",e=>{const on=$("memo").classList.toggle("on");e.currentTarget.setAttribute("aria-pressed",on)});
+$("memT").addEventListener("click",e=>{const on=$("memo").hidden;$("memo").hidden=!on;e.currentTarget.setAttribute("aria-expanded",on)});
 const mem=()=>{if(!cur)return;try{localStorage.setItem("hw-mem-"+cur.s,JSON.stringify({a:$("m1").value,b:$("m2").value}))}catch(e){}};
 $("m1").addEventListener("input",mem);$("m2").addEventListener("input",mem);
 document.addEventListener("keydown",e=>{if(!$("modal").classList.contains("open"))return;if(e.target.tagName==="TEXTAREA")return;
