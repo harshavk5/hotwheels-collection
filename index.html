@@ -291,7 +291,7 @@ footer{border-top:1px solid var(--line);padding-block:clamp(80px,10vw,160px) 48p
 <div aria-live="polite"><span class="eyebrow mono" id="pNo"></span><h3 id="pName"></h3><p id="pNote"></p></div>
 <div class="pl-r"><button class="ib" id="sPrev" aria-label="Turn the stand left">←</button><button class="ib" id="sNext" aria-label="Turn the stand right">→</button><button class="snd" id="snd" aria-pressed="true">Sound</button><button class="go" id="pOpen">Inspect</button></div>
 </div>
-<p class="hint"><b>Drag, swipe or scroll to spin the stand. It never runs out.</b> Every car on it cost less than a cup of coffee. The next one is waiting at a checkout aisle near you.</p>
+<p class="hint"><b>Drag, swipe, or scroll sideways (Shift + wheel on a mouse) to spin the stand. It never runs out.</b> Every car on it cost less than a cup of coffee. The next one is waiting at a checkout aisle near you.</p>
 </div>
 <div class="grid" id="gallery"></div>
 <div style="height:56px"></div>
@@ -377,7 +377,7 @@ const has=c=>PH[c.s]&&PH[c.s].file;
 const img=(c,lazy)=>has(c)?`<img src="img/${encodeURI(PH[c.s].file)}" alt="${esc(c.n)}" ${lazy?'loading="lazy"':""} decoding="async">`:`<div class="pend"><b>${no(c.s)}</b>Photograph pending</div>`;
 const tag=c=>`<span class="tag t-${c.t}">${TIER[c.t]}</span>`;
 const dupTag=c=>c.dup?`<span class="tag dupt">Duplicate</span>`:c.nameDup?`<span class="tag dupt">Duplicate (named)</span>`:"";
-const X=D.filter(c=>!(c.dup||c.nameDup));
+const X=Object.values(groups).map(a=>a.map(byS)).map(a=>a.find(c=>!c.dup&&!c.nameDup&&has(c))||a.find(has)||a[0]).sort((a,b)=>a.s-b.s);
 const cnt=(t,src=X)=>src.filter(c=>c.t===t).length;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -483,7 +483,7 @@ else{const now=e.timeStamp,h=d.h.filter(x=>now-x[0]<110);v=0;if(h.length>1){cons
 v=Math.max(-30,Math.min(30,v*1.15));if(calm)v=0;if(Math.abs(v)>6)whoosh(Math.min(1,Math.abs(v)/24))}
 kick()}
 stage.addEventListener("pointerup",e=>release(e,false));stage.addEventListener("pointercancel",e=>release(e,true));
-stage.addEventListener("wheel",e=>{if(!SL.length||e.ctrlKey)return;let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=400;
+stage.addEventListener("wheel",e=>{if(!SL.length||e.ctrlKey)return;let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=400;
 e.preventDefault();touch();audioOn();snap=null;if(v*d<0)v*=.3;v=Math.max(-30,Math.min(30,v+Math.max(-2,Math.min(2,d/110))*3));kick()},{passive:false});
 stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();turn(1)}else if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}else if((e.key==="Enter"||e.key===" ")&&front()){e.preventDefault();audioOn();open(front().s)}});
 $("sPrev").addEventListener("click",()=>turn(-1));$("sNext").addEventListener("click",()=>turn(1));
@@ -496,7 +496,7 @@ $("view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 gallery();archive();views();
 
 // Workshop
-const pending=D.filter(c=>!has(c)),approx=D.filter(c=>APPROX.has(c.s)),dups=D.filter(c=>c.dup||c.nameDup),guesses=D.filter(c=>c.g);
+const pending=D.filter(c=>!has(c)),approx=D.filter(c=>APPROX.has(c.s)),dups=D.filter(c=>!X.includes(c)),guesses=D.filter(c=>c.g);
 const li=L=>`<ul>${L.map(c=>`<li><button data-s="${c.s}"><span>${no(c.s)}</span>${esc(c.n)}</button></li>`).join("")}</ul>`;
 $("shop").innerHTML=`<div class="box rv"><h3>Awaiting a photograph</h3><p>${pending.length} exhibits have no confirmed photograph yet. Your own studio shots would be best.</p>${li(pending)}</div>`+
 `<div class="box rv"><h3>Shown by a stand-in</h3><p>${approx.length} exhibits show a closely related casting until a better photograph arrives.</p>${li(approx)}</div>`+
