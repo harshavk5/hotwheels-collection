@@ -120,6 +120,7 @@ header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:cen
 .mani .body p{color:#c9ccd2;font-size:18px;max-width:58ch}
 .mani .body p+p{margin-top:16px}
 .mani .panel{aspect-ratio:16/10;margin-top:32px}
+.mani .panel .cap{position:absolute;left:16px;bottom:12px;font-size:13px;color:#4a4d52}
 .night h2{margin-bottom:24px}
 /* Archive */
 .scroll{overflow-x:auto;margin-top:32px}
@@ -203,6 +204,18 @@ footer a{color:#fff}
 .hint{max-width:1440px;margin:28px auto 0;padding:20px clamp(16px,4vw,64px) 0;color:#8d959c;font-size:15px;border-top:1px solid rgba(255,255,255,.1)}
 .hint b{color:#fff;font-weight:600}
 @media (max-width:760px){.plaque{grid-template-columns:minmax(0,1fr)}.pl-r{justify-content:flex-start}}
+/* Hall: wing selection and the stand share one dark room */
+.hall{margin:clamp(32px,4vw,56px) calc(50% - 50vw) 32px;background:radial-gradient(120% 90% at 50% 18%,#26323c 0%,#0E1418 52%,#060809 100%);color:#fff}
+.hall .bar{position:static;margin:0 auto;max-width:1440px;padding:20px clamp(16px,4vw,64px);background:transparent;border-bottom:1px solid rgba(255,255,255,.1)}
+.hall .seg button{color:#aab1b8}
+.hall .seg button:hover{background:rgba(255,255,255,.08);color:#fff}
+.hall .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.hall .find input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}
+.hall .find input::placeholder{color:#8d959c}
+.hall .find input:focus{border-color:#fff}
+.hall .count{max-width:1440px;margin:16px auto 0;padding:0 clamp(16px,4vw,64px);color:#8d959c}
+.hall .stand{margin:0;background:none}
+.hall .empty{max-width:1440px;margin:0 auto;padding:48px clamp(16px,4vw,64px);color:#aab1b8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media (max-width:1000px){.hero .wrap,.intro,.mani{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0}.show{min-height:300px}.mbody{grid-template-columns:minmax(0,1fr)}.mstage{min-height:46svh}.shop{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.hl{display:none}header.top .wrap{grid-template-columns:1fr}.brand{justify-self:center}.wings{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:1fr 1fr}.strip .panel:first-child{grid-column:1/-1;aspect-ratio:4/3}.bar{position:static}.find{max-width:none;margin-left:0}}
@@ -212,9 +225,9 @@ footer a{color:#fff}
 <body>
 
 <header class="top"><div class="wrap">
-<nav class="hl" aria-label="Main"><a href="#museum">The museum</a><a href="#exhibition">Exhibition</a></nav>
+<nav class="hl" aria-label="Main"><a href="#museum">The museum</a><a href="#why">Why we collect</a></nav>
 <a class="brand" href="#top">The 1:64 Museum</a>
-<nav class="hl r" aria-label="More"><a href="#why">Why we collect</a><a href="#archive">Archive</a></nav>
+<nav class="hl r" aria-label="More"><a href="#exhibition">Exhibition</a><a href="#archive">Archive</a></nav>
 </div></header>
 
 <section class="hero" id="top">
@@ -229,7 +242,7 @@ footer a{color:#fff}
 </section>
 
 <nav class="tabs" aria-label="Chapters"><div class="wrap" id="tabs">
-<a href="#museum">The museum</a><a href="#exhibition">Exhibition</a><a href="#why">Why we collect</a><a href="#archive">Collection archive</a><a href="#workshop">Curator's workshop</a>
+<a href="#museum">The museum</a><a href="#why">Why we collect</a><a href="#exhibition">Exhibition</a><a href="#archive">Collection archive</a><a href="#workshop">Curator's workshop</a>
 </div></nav>
 
 <main>
@@ -243,35 +256,6 @@ footer a{color:#fff}
 </div>
 </div>
 <div class="figs" id="figs"></div>
-<div class="strip" id="strip"></div>
-</div></section>
-
-<section class="ch" id="exhibition" style="padding-top:0"><div class="wrap">
-<div class="intro">
-<h2>The exhibition</h2>
-<div>
-<p>Three wings, one hall. Tour by wing, or search by name or exhibit number. Select any car to inspect it up close: zoom, tilt, and the curator's memory.</p>
-</div>
-</div>
-<div class="wings" id="wings"></div>
-<div class="bar">
-<div class="seg" id="seg" role="group" aria-label="Exhibition wing"></div>
-<div class="seg vseg" id="view" role="group" aria-label="View"><button data-v="stand">Turntable</button><button data-v="grid">Grid</button></div>
-<label class="find"><input id="q" type="search" placeholder="Search name or exhibit number" aria-label="Search exhibits" autocomplete="off"></label>
-</div>
-<p class="count num" id="count"></p>
-<div class="stand" id="stand">
-<div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Turntable of exhibits. Left and right arrow keys turn the stand, Enter inspects the car in front.">
-<div class="beam"></div><div class="base" id="base"></div><div id="ring"></div>
-</div>
-<div class="plaque">
-<div aria-live="polite"><span class="eyebrow" id="pNo"></span><h3 id="pName"></h3><p id="pNote"></p></div>
-<div class="pl-r"><button class="ib dk" id="sPrev" aria-label="Turn the stand left">←</button><button class="ib dk" id="sNext" aria-label="Turn the stand right">→</button><button class="snd" id="snd" aria-pressed="true">Sound</button><button class="btn lt" id="pOpen">Inspect up close</button></div>
-</div>
-<p class="hint"><b>Drag, swipe or scroll sideways to turn the stand. It never runs out.</b> Every car on it cost less than a cup of coffee. The next one is waiting at a checkout aisle near you.</p>
-</div>
-<div class="grid" id="gallery"></div>
-<p class="empty" id="empty" hidden>No exhibits match that search. Try a shorter name or an exhibit number.</p>
 </div></section>
 
 <section class="ch night" id="why"><div class="wrap mani">
@@ -285,6 +269,35 @@ footer a{color:#fff}
 <p>Here is the answer. In a world of bills, deadlines and adult responsibilities, holding a heavy die-cast casting takes you straight back to 1998: living-room carpet racetracks, pocket-money dreams, and pure, unfiltered wonder. Nothing else in a grown-up week does that for the price of a coffee.</p>
 <p>Every car in this museum is an affordable piece of engineering art. A Miura you will never drive, a Superbird you will never see in the wild, a Le Mans winner you can hold in one hand. Collecting them is not refusing to grow up. It is refusing to let go of the part of you that first fell in love with machines.</p>
 </div>
+</div></section>
+
+<section class="ch" id="exhibition"><div class="wrap">
+<div class="intro">
+<h2>The exhibition</h2>
+<div>
+<p>One stand, every car. Choose a wing, search by name or exhibit number, and turn the stand. Select the car in front to inspect it up close: zoom, tilt, and the curator's memory.</p>
+</div>
+</div>
+<div class="hall">
+<div class="bar">
+<div class="seg" id="seg" role="group" aria-label="Exhibition wing"></div>
+<div class="seg vseg" id="view" role="group" aria-label="View"><button data-v="stand">Turntable</button><button data-v="grid">Grid</button></div>
+<label class="find"><input id="q" type="search" placeholder="Search name or exhibit number" aria-label="Search exhibits" autocomplete="off"></label>
+</div>
+<p class="count num" id="count"></p>
+<p class="empty" id="empty" hidden>No exhibits match that search. Try a shorter name or an exhibit number.</p>
+<div class="stand" id="stand">
+<div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Turntable of exhibits. Left and right arrow keys turn the stand, Enter inspects the car in front.">
+<div class="beam"></div><div class="base" id="base"></div><div id="ring"></div>
+</div>
+<div class="plaque">
+<div aria-live="polite"><span class="eyebrow" id="pNo"></span><h3 id="pName"></h3><p id="pNote"></p></div>
+<div class="pl-r"><button class="ib dk" id="sPrev" aria-label="Turn the stand left">←</button><button class="ib dk" id="sNext" aria-label="Turn the stand right">→</button><button class="snd" id="snd" aria-pressed="true">Sound</button><button class="btn lt" id="pOpen">Inspect up close</button></div>
+</div>
+<p class="hint"><b>Drag, swipe or scroll to turn the stand. It never runs out.</b> Every car on it cost less than a cup of coffee. The next one is waiting at a checkout aisle near you.</p>
+</div>
+</div>
+<div class="grid" id="gallery"></div>
 </div></section>
 
 <section class="ch" id="archive"><div class="wrap">
@@ -362,7 +375,8 @@ const has=c=>PH[c.s]&&PH[c.s].file;
 const img=(c,lazy)=>has(c)?`<img src="img/${encodeURI(PH[c.s].file)}" alt="${esc(c.n)}" ${lazy?'loading="lazy"':""} decoding="async">`:`<div class="pend"><b>${no(c.s)}</b>Photograph pending</div>`;
 const tag=c=>`<span class="tag t-${c.t}">${TIER[c.t]}</span>`;
 const dupTag=c=>c.dup?`<span class="tag dupt">Duplicate</span>`:c.nameDup?`<span class="tag dupt">Duplicate (named)</span>`:"";
-const cnt=t=>D.filter(c=>c.t===t).length;
+const X=D.filter(c=>!(c.dup||c.nameDup));
+const cnt=(t,src=X)=>src.filter(c=>c.t===t).length;
 
 // Hero: rotating featured exhibits
 const FEAT=[60,57,116,154,58].map(byS).filter(c=>c&&has(c));
@@ -376,14 +390,8 @@ $("show").addEventListener("click",e=>{const b=e.target.closest(".dots button");
 
 // Key figures and image strip
 const flagged=D.filter(c=>c.dup||c.nameDup).length;
-$("figs").innerHTML=[[D.length,"cars on exhibit"],[Object.keys(groups).length,"distinct castings"],[cnt("M"),"Mainline"],[cnt("S"),"Silver Series"],[cnt("P"),"Premium"],["∞","ROI in pure joy"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
-$("strip").innerHTML=[39,74,91].map(byS).map(c=>`<button class="panel" style="border:0;cursor:pointer" data-s="${c.s}" aria-label="Inspect ${esc(c.n)}">${img(c,1)}</button>`).join("");
-$("strip").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)open(+b.dataset.s)});
-const why=byS(74);$("whyPic").innerHTML=img(why,1);
-
-// Wings
-const WREP={M:39,S:161,P:60};
-$("wings").innerHTML=["M","S","P"].map(t=>{const c=byS(WREP[t]);return `<button class="wing" data-w="${t}"><span class="panel">${img(c,1)}</span><h3>${WING[t][0]}</h3><p>${WING[t][1]} · ${cnt(t)} cars</p><span class="more">Explore the wing</span></button>`}).join("");
+$("figs").innerHTML=[[X.length,"cars on exhibit"],[D.length-X.length,"spare copies in the archive"],[cnt("M"),"Mainline"],[cnt("S"),"Silver Series"],[cnt("P"),"Premium"],["∞","ROI in pure joy"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+const why=[120,126,74].map(byS).find(c=>c&&has(c))||byS(120);$("whyPic").innerHTML=img(why,1)+`<span class="cap">Exhibit ${no(why.s)} · ${esc(why.n)}</span>`;
 
 // State
 const st={wing:"all",q:"",aw:"all",aq:"",sk:"s",sd:1};
@@ -391,20 +399,20 @@ st.view="stand";
 try{const sv=JSON.parse(localStorage.getItem("hw-ui")||"{}");if(sv.wing)st.wing=sv.wing;if(sv.view==="grid")st.view="grid"}catch(e){}
 const save=()=>{try{localStorage.setItem("hw-ui",JSON.stringify({wing:st.wing,view:st.view}))}catch(e){}};
 const match=(c,w,q)=>{q=q.trim().toLowerCase().replace(/^#/,"");return(w==="all"||c.t===w)&&(!q||c.n.toLowerCase().includes(q)||(/^\d+$/.test(q)&&(String(c.s)===q||no(c.s).startsWith(q))))};
-const list=()=>D.filter(c=>match(c,st.wing,st.q));
-const segs=(id,cur)=>{$(id).innerHTML=[["all","All exhibits",D.length],["M","Mainline",cnt("M")],["S","Silver Series",cnt("S")],["P","Premium",cnt("P")]].map(([k,l,n])=>`<button data-w="${k}" aria-pressed="${cur===k}">${l}<small>${n}</small></button>`).join("")};
+const list=()=>X.filter(c=>match(c,st.wing,st.q));
+const segs=(id,cur,src=X)=>{$(id).innerHTML=[["all",src===X?"All exhibits":"All cars",src.length],["M","Mainline",cnt("M",src)],["S","Silver Series",cnt("S",src)],["P","Premium",cnt("P",src)]].map(([k,l,n])=>`<button data-w="${k}" aria-pressed="${cur===k}">${l}<small>${n}</small></button>`).join("")};
 function gallery(){const L=list();segs("seg",st.wing);
-$("count").textContent=`${L.length} of ${D.length} exhibits`;$("empty").hidden=L.length>0;
+$("count").textContent=`${L.length} of ${X.length} exhibits`;$("empty").hidden=L.length>0;
 standSet(L);
 $("gallery").innerHTML=L.map(c=>`<button class="card" data-s="${c.s}" aria-label="Inspect exhibit ${c.s}, ${esc(c.n)}"><span class="panel">${img(c,1)}</span><span class="meta"><span class="num">Exhibit ${no(c.s)}</span><span class="tags">${dupTag(c)}${tag(c)}</span></span><h3>${esc(c.n)}</h3><p>${c.g?`<span class="guess">Curator's guess: </span>`:""}${esc(c.note)}</p></button>`).join("")}
-function archive(){segs("aseg",st.aw);const k=st.sk,d=st.sd,v=c=>k==="s"?c.s:k==="t"?TIER[c.t]:k==="d"?((c.dup||c.nameDup)?0:1):c.n.toLowerCase();
+function archive(){segs("aseg",st.aw,D);const k=st.sk,d=st.sd,v=c=>k==="s"?c.s:k==="t"?TIER[c.t]:k==="d"?((c.dup||c.nameDup)?0:1):c.n.toLowerCase();
 const R=D.filter(c=>match(c,st.aw,st.aq)).sort((a,b)=>{const x=v(a),y=v(b);return(x<y?-1:x>y?1:a.s-b.s)*d});
 $("rows").innerHTML=R.map(c=>`<tr data-s="${c.s}" tabindex="0"><td class="n" data-l="S.No">${c.s}</td><td data-l="Type">${TIER[c.t]}</td><td data-l="Car name">${esc(c.n)}</td><td data-l="Duplicate">${c.dup?"Yes":c.nameDup?"In name":""}</td><td class="n" data-l="Same casting as">${c.same.map(x=>"#"+x).join(", ")}</td></tr>`).join("");
 document.querySelectorAll("th button").forEach(b=>{b.querySelector("span").textContent=b.dataset.k===k?(d>0?"↑":"↓"):""})}
 // Turntable: an endless rotating display stand
 const STEP=22.5,H=6,S=2*H+1,stage=$("stage"),ring=$("ring"),base=$("base");
 const slots=[...Array(S)].map(()=>{const e=document.createElement("div");e.className="slot";e.innerHTML='<span class="case"></span>';ring.appendChild(e);return{e,c:e.firstChild,i:null,s:null,on:false}});
-let SL=[],p=0,v=0,tgt=null,drag=null,raf=0,lastT=0,lastR=0,plS=null,W=260,R=700,auto=false,userTurn=false,idleT=0,wT=0,vis=false;
+let SL=[],p=0,q=0,v=0,snap=null,wheeling=false,moved=false,drag=null,raf=0,lastT=0,lastR=0,plS=null,W=260,R=700,auto=false,userTurn=false,idleT=0,wT=0,vis=false;
 const at=i=>SL[((i%SL.length)+SL.length)%SL.length];
 function size(){const sw=stage.clientWidth,sh=stage.clientHeight;if(!sw)return;
 W=Math.round(Math.max(150,Math.min(300,sw<700?sw*.5:sw*.22,sh*.58)));R=W*1.1/(2*Math.tan(STEP*Math.PI/360));
@@ -421,7 +429,7 @@ slots.forEach(o=>{if(!o.on){o.e.style.visibility="hidden";o.i=null}});
 base.style.transform=`translateZ(${(-R).toFixed(1)}px) rotateX(90deg) rotateZ(${(p*STEP).toFixed(2)}deg)`}
 function plaque(){const c=SL.length?at(Math.round(p)):null;if(!c){$("pNo").textContent="";$("pName").textContent="";$("pNote").textContent="";plS=null;return}if(plS===c.s)return;plS=c.s;
 $("pNo").textContent=`Exhibit ${no(c.s)} · ${TIER[c.t]}${c.dup||c.nameDup?" · Duplicate":""}`;$("pName").textContent=c.n;$("pNote").innerHTML=(c.g?`<span class="guess">Curator's guess: </span>`:"")+esc(c.note)}
-function standSet(L){SL=L;p=Math.max(0,L.findIndex(has));v=0;tgt=null;lastR=Math.round(p);plS=null;slots.forEach(o=>o.i=null);render();plaque()}
+function standSet(L){SL=L;p=q=Math.max(0,L.findIndex(has));v=0;snap=null;lastR=Math.round(p);plS=null;slots.forEach(o=>o.i=null);render();plaque()}
 // Sound: synthesised on the fly, a ratchet click per car and a soft lock when the stand settles
 let ac=null,master=null,noise=null,snd=true,lastTick=0;
 try{snd=localStorage.getItem("hw-sound")!=="off"}catch(e){}
@@ -440,33 +448,36 @@ function whoosh(s){if(!live())return;const t=ac.currentTime,b=ac.createBufferSou
 f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(1800,t+.15);f.frequency.exponentialRampToValueAtTime(300,t+.45);
 g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22*s,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.5);b.connect(f);f.connect(g);g.connect(master);b.start(t,0,.5)}
 const sndBtn=()=>{$("snd").setAttribute("aria-pressed",snd);$("snd").textContent=snd?"Sound on":"Sound off"};sndBtn();
-$("snd").addEventListener("click",()=>{snd=!snd;try{localStorage.setItem("hw-sound",snd?"on":"off")}catch(e){}sndBtn();audioOn();if(snd)clunk()});
-// Motion
+$("snd").addEventListener("click",()=>{snd=!snd;try{localStorage.setItem("hw-sound",snd?"on":"off")}catch(e){}sndBtn();audioOn();if(snd){moved=false;clunk()}});
+// Motion: power steering. Input moves a target (q); the stand glides after it (p), coasts, then a soft magnet settles it on a car
 function kick(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop)}}
-function loop(t){raf=0;const dt=Math.min(.05,Math.max(0,(t-lastT)/1000));lastT=t;let go=true;
-if(drag){}
-else if(tgt!==null){const np=p+(tgt-p)*(1-Math.exp(-dt*(calm?40:9)));v=dt?(np-p)/dt:0;p=np;if(Math.abs(tgt-p)<.002){p=tgt;tgt=null;v=0;go=false;if(userTurn)clunk();idle()}}
-else if(Math.abs(v)>.01){p+=v*dt;v*=Math.exp(-dt*2.4);if(Math.abs(v)<2.2)tgt=Math.round(p+v*.28)}
-else if(auto)p+=dt*.16;
-else go=false;
-const r=Math.round(p);if(r!==lastR){lastR=r;if(userTurn)tick(Math.min(1,.35+Math.abs(v)/14));plaque()}
-render();if(go||drag)raf=requestAnimationFrame(loop)}
-function idle(){clearTimeout(idleT);if(calm)return;idleT=setTimeout(()=>{if(vis&&!drag&&tgt===null&&Math.abs(v)<.01&&st.view==="stand"&&!$("modal").classList.contains("open")){auto=true;userTurn=false;kick()}},6000)}
-function touch(){auto=false;userTurn=true;idle()}
-function turn(n){touch();audioOn();tgt=(tgt??Math.round(p))+n;v=0;kick()}
+function loop(t){raf=0;const dt=Math.min(.05,Math.max(0,(t-lastT)/1000));lastT=t;
+if(!drag&&!wheeling){
+if(snap===null&&Math.abs(v)>1.1){q+=v*dt;v*=Math.exp(-dt*(calm?20:1.7))}
+else if(auto&&snap===null){q+=dt*.16;v=0}
+else{if(snap===null)snap=Math.round(q+v*.35);v=0;const nq=q+(snap-q)*(1-Math.exp(-dt*6.5));q=Math.abs(snap-nq)<.0004?snap:nq}}
+const np=p+(q-p)*(1-Math.exp(-dt*(calm?60:15)));p=Math.abs(q-np)<.0004?q:np;
+const r=Math.round(p);if(r!==lastR){lastR=r;if(userTurn)tick(Math.min(1,.3+Math.abs(q-p)*.6+Math.abs(v)/16));plaque()}
+render();
+const still=!drag&&!wheeling&&!auto&&v===0&&p===q&&(snap===null||q===snap);
+if(still){snap=null;if(moved&&userTurn)clunk();moved=false;idle()}else raf=requestAnimationFrame(loop)}
+function idle(){clearTimeout(idleT);if(calm)return;idleT=setTimeout(()=>{if(vis&&!drag&&!wheeling&&v===0&&st.view==="stand"&&!$("modal").classList.contains("open")){auto=true;userTurn=false;snap=null;kick()}},6000)}
+function touch(){auto=false;userTurn=true;moved=true;clearTimeout(idleT)}
+function turn(n){touch();audioOn();snap=(snap??Math.round(q))+n;v=0;kick()}
 const front=()=>SL.length?at(Math.round(p)):null;
-stage.addEventListener("pointerdown",e=>{if(e.button||!SL.length)return;touch();audioOn();drag={x:e.clientX,p0:p,moved:false,id:e.pointerId,h:[[e.timeStamp,e.clientX]]};tgt=null;v=0;kick()});
+const PX=()=>W*.75;
+stage.addEventListener("pointerdown",e=>{if(e.button||!SL.length)return;touch();audioOn();drag={x:e.clientX,q0:q,moved:false,id:e.pointerId,h:[[e.timeStamp,q]]};snap=null;v=0;kick()});
 stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;
-if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;stage.classList.add("drag");try{stage.setPointerCapture(drag.id)}catch(_){}}
-if(drag.moved){p=drag.p0-dx/(W*.85);drag.h.push([e.timeStamp,e.clientX]);if(drag.h.length>8)drag.h.shift();kick()}});
+if(!drag.moved&&Math.abs(dx)>5){drag.moved=true;stage.classList.add("drag");try{stage.setPointerCapture(drag.id)}catch(_){}}
+if(drag.moved){q=drag.q0-dx/PX();drag.h.push([e.timeStamp,q]);if(drag.h.length>10)drag.h.shift();kick()}});
 function release(e,cancel){if(!drag)return;const d=drag;drag=null;stage.classList.remove("drag");
-if(!d.moved){if(!cancel){const sl=e.target.closest(".slot");if(sl){const i=+sl.dataset.i;if(i===Math.round(p)&&Math.abs(i-p)<.3)open(at(i).s);else{tgt=i}}else tgt=Math.round(p)}else tgt=Math.round(p)}
-else{const now=e.timeStamp,h=d.h.filter(x=>now-x[0]<120);let vx=0;if(h.length>1){const a=h[0],b=h[h.length-1];vx=(b[0]-a[0])>0?(b[1]-a[1])/((b[0]-a[0])/1000):0}
-v=-vx/(W*.85);v=Math.max(-40,Math.min(40,v));if(calm)v=0;if(Math.abs(v)>7)whoosh(Math.min(1,Math.abs(v)/30));if(Math.abs(v)<2.2){tgt=Math.round(p+v*.28)}}
+if(!d.moved){if(!cancel){const sl=e.target.closest(".slot");if(sl){const i=+sl.dataset.i;if(i===Math.round(p)&&Math.abs(i-p)<.3){open(at(i).s);moved=false}else snap=i}else moved=false}else moved=false}
+else{const now=e.timeStamp,h=d.h.filter(x=>now-x[0]<110);v=0;if(h.length>1){const a=h[0],b=h[h.length-1];if(b[0]>a[0])v=(b[1]-a[1])/((b[0]-a[0])/1000)}
+v=Math.max(-28,Math.min(28,v));if(calm)v=0;if(Math.abs(v)>6)whoosh(Math.min(1,Math.abs(v)/24))}
 kick()}
 stage.addEventListener("pointerup",e=>release(e,false));stage.addEventListener("pointercancel",e=>release(e,true));
-stage.addEventListener("wheel",e=>{const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx||!SL.length)return;e.preventDefault();touch();audioOn();
-tgt=null;v=0;p+=dx/(W*.6);kick();clearTimeout(wT);wT=setTimeout(()=>{tgt=Math.round(p);kick()},140)},{passive:false});
+stage.addEventListener("wheel",e=>{if(!SL.length||e.ctrlKey)return;let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=400;
+e.preventDefault();touch();audioOn();snap=null;v=0;q+=Math.max(-2,Math.min(2,d/110));wheeling=true;kick();clearTimeout(wT);wT=setTimeout(()=>{wheeling=false;kick()},170)},{passive:false});
 stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();turn(1)}else if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}else if((e.key==="Enter"||e.key===" ")&&front()){e.preventDefault();audioOn();open(front().s)}});
 $("sPrev").addEventListener("click",()=>turn(-1));$("sNext").addEventListener("click",()=>turn(1));
 $("pOpen").addEventListener("click",()=>{const c=front();if(c)open(c.s)});
@@ -488,7 +499,6 @@ $("shop").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b
 // Events
 const topOf=el=>{if(el.getBoundingClientRect().top<130)el.scrollIntoView({block:"start"})};
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.wing=b.dataset.w;save();gallery();topOf($("count"))});
-$("wings").addEventListener("click",e=>{const b=e.target.closest(".wing");if(!b)return;st.wing=b.dataset.w;save();gallery();$("count").scrollIntoView({block:"start"})});
 $("q").addEventListener("input",e=>{st.q=e.target.value;gallery()});
 $("aseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.aw=b.dataset.w;archive()});
 $("aq").addEventListener("input",e=>{st.aq=e.target.value;archive()});
@@ -513,7 +523,7 @@ $("mSame").textContent=cur.same.length?`Same casting as ${cur.same.map(x=>"#"+x)
 const p=PH[cur.s];$("mCredit").innerHTML=p&&p.page?`${APPROX.has(cur.s)?"Stand-in photograph of a related casting: ":"Photograph: "}<a href="https://hotwheels.fandom.com/wiki/${encodeURIComponent(p.page.replace(/ /g,"_"))}">${esc(p.page)}</a>, Hot Wheels Wiki`:"No confirmed photograph yet.";
 let m={};try{m=JSON.parse(localStorage.getItem("hw-mem-"+cur.s)||"{}")}catch(e){}
 $("m1").value=m.a||"";$("m2").value=m.b||""}
-function open(s){last=document.activeElement;const L=list();pool=L.some(c=>c.s===s)?L:D;show(s);$("modal").classList.add("open");document.body.style.overflow="hidden";$("close").focus()}
+function open(s){last=document.activeElement;const L=list();pool=L.some(c=>c.s===s)?L:X.some(c=>c.s===s)?X:D;show(s);$("modal").classList.add("open");document.body.style.overflow="hidden";$("close").focus()}
 function close(){$("modal").classList.remove("open");document.body.style.overflow="";if(last)last.focus()}
 function step(d){const i=pool.findIndex(c=>c.s===cur.s);show(pool[(i+d+pool.length)%pool.length].s)}
 const zoom=f=>{z=Math.min(2.4,Math.max(.7,z*f));mc.style.setProperty("--z",z.toFixed(2))};
