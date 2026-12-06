@@ -340,6 +340,18 @@ body{padding-bottom:64px}
 @media (max-width:1100px){.her-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.her-stats div:nth-child(3){padding-left:0;border-left:0}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.tl::before{left:4px}.tl>li{grid-template-columns:9px minmax(0,1fr);column-gap:18px}.tl .dot{margin:6px 0 0;grid-row:1;grid-column:1}.tl .yr{grid-column:2;text-align:left;padding:0;font-size:52px;margin-bottom:12px}.tl .ev{grid-column:2;padding-left:0}.fgrid{grid-template-columns:minmax(0,1fr)}.her-stats b{font-size:clamp(44px,13vw,64px)}}
 @media (max-width:420px){.dock{gap:0;padding:5px}.dock a{font-size:9px;letter-spacing:.02em}}
+
+/* Folded lists: registry and workshop open on request */
+.expand{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:18px;width:100%;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:border-color .3s}
+.expand span{font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);line-height:1;color:var(--bone)}
+.expand small{color:var(--ash);flex:1}
+.expand i{font-style:normal;font:300 30px/1 var(--sans);color:var(--sig);transition:transform .5s var(--ease)}
+.expand[aria-expanded=true] i{transform:rotate(45deg)}
+.expand:hover{border-color:rgba(237,234,228,.3)}
+.expand:hover span{color:#fff}
+.expand:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+#regBody,#shopBody{animation:unfold .6s var(--ease)}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -347,7 +359,7 @@ body{padding-bottom:64px}
 
 <header class="top" id="hdr"><div class="wrap">
 <a class="brand" href="#top">The 1<i>:</i>64 Museum</a>
-<nav class="nav" aria-label="Chapters"><a href="#museum">Collection</a><a href="#why">The case</a><a href="#heritage">Heritage</a><a href="#exhibition">The hall</a><a href="#archive">Registry</a><a href="#decoder">Decoder</a><a href="#workshop">Workshop</a></nav>
+<nav class="nav" aria-label="Chapters"><a href="#museum">Collection</a><a href="#why">The case</a><a href="#heritage">Heritage</a><a href="#exhibition">The hall</a><a href="#decoder">Decoder</a><a href="#workshop">Workshop</a><a href="#archive">Registry</a></nav>
 </div><span class="prog" aria-hidden="true"></span></header>
 
 <section class="hero" id="top">
@@ -360,7 +372,7 @@ body{padding-bottom:64px}
 <div class="h-foot"><span id="hcap" class="mono"></span><span class="dots" id="dots"></span><a class="cue mono" href="#museum">Enter</a></div>
 </section>
 
-<nav class="dock" aria-label="Chapters"><a href="#museum">Cars</a><a href="#why">Case</a><a href="#heritage">Story</a><a href="#exhibition">Hall</a><a href="#archive">Registry</a><a href="#decoder">Codes</a><a href="#workshop">Shop</a></nav>
+<nav class="dock" aria-label="Chapters"><a href="#museum">Cars</a><a href="#why">Case</a><a href="#heritage">Story</a><a href="#exhibition">Hall</a><a href="#decoder">Codes</a><a href="#workshop">Shop</a><a href="#archive">Registry</a></nav>
 <main>
 <section class="ch" id="museum"><div class="wrap">
 <div class="chh mono rv"><b>01</b><span class="rule"></span><span>The collection</span></div>
@@ -463,22 +475,8 @@ body{padding-bottom:64px}
 </div>
 </section>
 
-<section class="ch" id="archive"><div class="wrap">
-<div class="chh mono rv"><b>05</b><span class="rule"></span><span>The registry</span></div>
-<div class="c3">
-<h2 class="statement rv">Every car,<br><em>as catalogued.</em></h2>
-<p class="lede rv">The ledger behind the hall: every car exactly as it was entered, spare copies included. Sort any column; select a row to inspect the car.</p>
-</div>
-<div style="height:clamp(40px,5vw,72px)"></div>
-<div class="reg-bar">
-<div class="seg" id="aseg" role="group" aria-label="Registry tier"></div>
-<label class="find"><input id="aq" type="search" placeholder="Search the registry" aria-label="Search the registry" autocomplete="off"></label>
-</div>
-<div class="scroll"><table class="stack"><thead><tr><th><button data-k="s">No. <span></span></button></th><th><button data-k="t">Tier <span></span></button></th><th><button data-k="n">Car <span></span></button></th><th><button data-k="d">Duplicate <span></span></button></th><th>Same casting as</th></tr></thead><tbody id="rows"></tbody></table></div>
-</div></section>
-
 <section class="ch" id="decoder" style="padding-top:0"><div class="wrap">
-<div class="chh mono rv"><b>06</b><span class="rule"></span><span>The decoder</span></div>
+<div class="chh mono rv"><b>05</b><span class="rule"></span><span>The decoder</span></div>
 <div class="c3">
 <h2 class="statement rv">Read the<br><em>fine print.</em></h2>
 <p class="lede rv">Every card and every base carries a code. Most people tear the blister open and never read it. Here is how a collector does: what the card says about the release, and what the base says about the day the car was made.</p>
@@ -512,13 +510,31 @@ body{padding-bottom:64px}
 </div></section>
 
 <section class="ch" id="workshop" style="padding-top:0"><div class="wrap">
-<div class="chh mono rv"><b>07</b><span class="rule"></span><span>The workshop</span></div>
+<div class="chh mono rv"><b>06</b><span class="rule"></span><span>The workshop</span></div>
 <div class="c3">
 <h2 class="statement rv">Work <em>in progress.</em></h2>
 <p class="lede rv">No collection is ever finished. These exhibits are waiting on a better photograph, a confirmed fact, or a decision about the spare.</p>
 </div>
 <div style="height:clamp(40px,5vw,72px)"></div>
-<div class="shop" id="shop"></div>
+<button class="expand rv" id="shopT" aria-expanded="false" aria-controls="shopBody"><span>Show the work list</span><small class="mono" id="shopN"></small><i aria-hidden="true">+</i></button>
+<div id="shopBody" hidden><div class="shop" id="shop"></div></div>
+</div></section>
+
+<section class="ch" id="archive"><div class="wrap">
+<div class="chh mono rv"><b>07</b><span class="rule"></span><span>The registry</span></div>
+<div class="c3">
+<h2 class="statement rv">Every car,<br><em>as catalogued.</em></h2>
+<p class="lede rv">The ledger behind the hall: every car exactly as it was entered, spare copies included. Sort any column; select a row to inspect the car.</p>
+</div>
+<div style="height:clamp(40px,5vw,72px)"></div>
+<button class="expand rv" id="regT" aria-expanded="false" aria-controls="regBody"><span>Open the registry</span><small class="mono" id="regN"></small><i aria-hidden="true">+</i></button>
+<div id="regBody" hidden>
+<div class="reg-bar">
+<div class="seg" id="aseg" role="group" aria-label="Registry tier"></div>
+<label class="find"><input id="aq" type="search" placeholder="Search the registry" aria-label="Search the registry" autocomplete="off"></label>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th><button data-k="s">No. <span></span></button></th><th><button data-k="t">Tier <span></span></button></th><th><button data-k="n">Car <span></span></button></th><th><button data-k="d">Duplicate <span></span></button></th><th>Same casting as</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
 </div></section>
 </main>
 
@@ -771,6 +787,10 @@ out.innerHTML=h;const y=m&&YL.includes(m[1])?m[1]:"";yrs.querySelectorAll("butto
 yrs.innerHTML=[..."HJKLMNPRSTUV"].map(l=>`<button type="button" data-l="${l}" aria-pressed="false"><b>${l}</b>${2008+YL.indexOf(l)}</button>`).join("");
 yrs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=bc.value.toUpperCase().match(/^[A-Z](\d{1,2})([A-Z]?)$/);bc.value=b.dataset.l+(m?m[1].padStart(2,"0")+m[2]:"38");dec()});
 bc.addEventListener("input",dec);dec()}
+// Folded lists
+{const fold=(b,body,open,shut)=>{const t=$(b),bd=$(body);t.addEventListener("click",()=>{const on=bd.hidden;bd.hidden=!on;t.setAttribute("aria-expanded",on);t.querySelector("span").textContent=on?shut:open;if(on)bd.querySelectorAll(".rv").forEach(e=>e.classList.add("in"))})};
+fold("regT","regBody","Open the registry","Close the registry");fold("shopT","shopBody","Show the work list","Hide the work list");
+$("regN").textContent=`${D.length} cars, spares included`;$("shopN").textContent=`${$("shop").querySelectorAll("li").length} open items`;}
 }
 </script>
 </body>
