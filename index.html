@@ -304,6 +304,42 @@ body{padding-bottom:64px}
 .dec-foot{margin-top:clamp(36px,4vw,56px);color:var(--ash);font-size:13.5px;max-width:90ch}
 .dec-foot a{color:var(--bone)}
 @media (max-width:1100px){.dec{grid-template-columns:minmax(0,1fr)}.bplate{position:static}}
+
+/* 03 The heritage */
+.her-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,7vw,110px);border-top:1px solid var(--line)}
+.her-stats div{padding:clamp(22px,2.6vw,40px) clamp(12px,1.6vw,28px) clamp(22px,2.6vw,40px) 0;border-bottom:1px solid var(--line)}
+.her-stats div+div{padding-left:clamp(14px,2vw,32px);border-left:1px solid var(--line)}
+.her-stats b{display:block;font-family:var(--sans);font-stretch:62%;font-weight:600;font-size:clamp(48px,6vw,112px);line-height:.85;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.her-stats b i{font-style:normal}
+.her-stats b small{font-size:.42em;letter-spacing:0;margin-left:.08em;color:var(--sig)}
+.her-stats>div>span{display:block;margin-top:14px;color:var(--ash);line-height:1.5}
+.tl{list-style:none;margin:clamp(64px,8vw,128px) 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:calc(clamp(120px,15vw,250px) + 14px);top:10px;bottom:10px;width:1px;background:linear-gradient(var(--sig),var(--line) 18%,var(--line) 82%,var(--sig))}
+.tl>li{display:grid;grid-template-columns:clamp(120px,15vw,250px) 29px minmax(0,1fr);align-items:start;padding-bottom:clamp(40px,5vw,76px)}
+.tl .yr{font-family:var(--sans);font-stretch:62%;font-weight:700;font-size:clamp(44px,5.6vw,96px);line-height:.82;letter-spacing:-.03em;color:var(--bone);text-align:right;padding-right:8px}
+.tl .yr small{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:var(--ash);margin-top:10px;text-transform:uppercase}
+.tl .dot{width:9px;height:9px;border-radius:50%;background:var(--ink);border:1px solid var(--sig);margin:12px 0 0 10px;position:relative;z-index:1}
+.tl>li.key .dot{background:var(--sig);box-shadow:0 0 0 6px rgba(255,79,31,.14)}
+.tl .ev{padding-left:clamp(10px,2vw,36px);max-width:68ch}
+.tl h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,40px);line-height:1.08;letter-spacing:-.01em}
+.tl p{color:#bdb9b2;margin-top:10px;font-size:16px}
+.tl p b{color:var(--bone);font-weight:500}
+.tl .tag{display:inline-block;margin-top:14px;padding:5px 10px;border:1px solid rgba(255,79,31,.5);color:var(--sig);border-radius:20px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.files{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.files>h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,64px);line-height:1;margin:clamp(40px,5vw,72px) 0 8px}
+.files>h3 em{color:var(--sig)}
+.files>p.mono{color:var(--ash)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,3vw,44px)}
+.file{position:relative;background:var(--carbon);border:1px solid var(--line);border-radius:6px;padding:28px clamp(20px,2vw,30px) 26px;overflow:hidden}
+.file::after{content:attr(data-no);position:absolute;right:16px;top:12px;font:500 11px var(--mono);letter-spacing:.08em;color:#4a4845}
+.file .stamp{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sig);border:1px solid var(--sig);padding:3px 8px;transform:rotate(-3deg);margin-bottom:18px}
+.file h4{margin:0;font-family:var(--sans);font-stretch:62%;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:17px;line-height:1.25;color:var(--bone)}
+.file p{color:#a9a59e;font-size:15px;margin-top:10px;line-height:1.6}
+.her-foot{margin-top:clamp(36px,4vw,56px);color:var(--ash);font-size:13.5px;max-width:100ch}
+.her-foot a{color:var(--bone)}
+@media (max-width:1100px){.her-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.her-stats div:nth-child(3){padding-left:0;border-left:0}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tl::before{left:4px}.tl>li{grid-template-columns:9px minmax(0,1fr);column-gap:18px}.tl .dot{margin:6px 0 0;grid-row:1;grid-column:1}.tl .yr{grid-column:2;text-align:left;padding:0;font-size:52px;margin-bottom:12px}.tl .ev{grid-column:2;padding-left:0}.fgrid{grid-template-columns:minmax(0,1fr)}.her-stats b{font-size:clamp(44px,13vw,64px)}}
+@media (max-width:420px){.dock{gap:0;padding:5px}.dock a{font-size:9px;letter-spacing:.02em}}
 </style>
 </head>
 <body>
@@ -311,7 +347,7 @@ body{padding-bottom:64px}
 
 <header class="top" id="hdr"><div class="wrap">
 <a class="brand" href="#top">The 1<i>:</i>64 Museum</a>
-<nav class="nav" aria-label="Chapters"><a href="#museum">Collection</a><a href="#why">The case</a><a href="#exhibition">The hall</a><a href="#archive">Registry</a><a href="#decoder">Decoder</a><a href="#workshop">Workshop</a></nav>
+<nav class="nav" aria-label="Chapters"><a href="#museum">Collection</a><a href="#why">The case</a><a href="#heritage">Heritage</a><a href="#exhibition">The hall</a><a href="#archive">Registry</a><a href="#decoder">Decoder</a><a href="#workshop">Workshop</a></nav>
 </div><span class="prog" aria-hidden="true"></span></header>
 
 <section class="hero" id="top">
@@ -324,7 +360,7 @@ body{padding-bottom:64px}
 <div class="h-foot"><span id="hcap" class="mono"></span><span class="dots" id="dots"></span><a class="cue mono" href="#museum">Enter</a></div>
 </section>
 
-<nav class="dock" aria-label="Chapters"><a href="#museum">Cars</a><a href="#why">Case</a><a href="#exhibition">Hall</a><a href="#archive">Registry</a><a href="#decoder">Codes</a><a href="#workshop">Shop</a></nav>
+<nav class="dock" aria-label="Chapters"><a href="#museum">Cars</a><a href="#why">Case</a><a href="#heritage">Story</a><a href="#exhibition">Hall</a><a href="#archive">Registry</a><a href="#decoder">Codes</a><a href="#workshop">Shop</a></nav>
 <main>
 <section class="ch" id="museum"><div class="wrap">
 <div class="chh mono rv"><b>01</b><span class="rule"></span><span>The collection</span></div>
@@ -355,8 +391,50 @@ body{padding-bottom:64px}
 </div>
 </div></section>
 
+<section class="ch" id="heritage"><div class="wrap">
+<div class="chh mono rv"><b>03</b><span class="rule"></span><span>The heritage</span></div>
+<div class="c3">
+<h2 class="statement rv">Fifty-eight years.<br>Not a <em>hobby.</em></h2>
+<p class="lede rv">Every car on the stand descends from sixteen castings drawn in 1967 by a former GM designer, engineered by a missile man, and built to outrun a British rival. This is how a pocket-money toy became the best-selling toy in the world, and why the people who collect it take it seriously.</p>
+</div>
+<div class="her-stats rv">
+<div><b data-to="1968">1968</b><span class="mono">The year it began, with 16 cars</span></div>
+<div><b><i data-to="6">6</i><small>bn+</small></b><span class="mono">Cars made since</span></div>
+<div><b><i data-to="332">332</i><small>ft</small></b><span class="mono">World-record jump, 2011</span></div>
+<div><b>№1</b><span class="mono">Best-selling toy on Earth, 2023 to 2025</span></div>
+</div>
+<ol class="tl">
+<li class="rv"><div class="yr">1967<small>The brief</small></div><span class="dot"></span><div class="ev"><h3>Beat the British.</h3><p>Matchbox ruled the toy-car aisle. Elliot Handler, co-founder of Mattel and husband of Barbie's creator Ruth Handler, wanted a die-cast car that would outrun it. Not stock Detroit sedans, but the wild customs coming out of California hot-rod shops.</p><span class="tag">Origin</span></div></li>
+<li class="rv"><div class="yr">1967<small>The engineering</small></div><span class="dot"></span><div class="ev"><h3>Built by a missile engineer.</h3><p>Mattel's head of research, Jack Ryan, had spent the post-war years at Raytheon on the <b>Hawk and Sparrow missile systems</b>. Engineer Harvey La Branche gave the cars flexible wire axles that sprung like real suspension, and canted the wheels on low-friction bushings so they barely touched the track. The first prototypes rolled on <b>guitar strings</b>, left over from a cancelled toy guitar.</p><span class="tag">Little-known</span></div></li>
+<li class="rv key"><div class="yr">1968<small>18 May</small></div><span class="dot"></span><div class="ev"><h3>The Sweet 16.</h3><p>Sixteen cars launch, and the first off the line is a dark blue <b>Custom Camaro</b>. Most of the sixteen came from Harry Bentley Bradley, a former General Motors designer who had moonlighted on real custom cars, including the full-size Dodge Deora. The cars wear <b>Spectraflame</b> candy paint over polished metal and thin red stripes on the tyres. The tagline promised “the fastest metal cars in the world”. They cost 69 to 89 cents, and <b>16 million sold in the first year</b>.</p><span class="tag">The beginning</span></div></li>
+<li class="rv"><div class="yr">1969<small>Prototype</small></div><span class="dot"></span><div class="ev"><h3>The car that would not roll.</h3><p>Among the prototypes is a Volkswagen bus with two surfboards loading through the back window. The boards make it tail-heavy and it fails the track test, so production moves them to the sides. <b>Two pink rear-loaders are known to exist.</b> One is now estimated at around $150,000, more than a full-size vintage VW bus.</p><span class="tag">Rarest of all</span></div></li>
+<li class="rv"><div class="yr">1969<small>to 1971</small></div><span class="dot"></span><div class="ev"><h3>A cartoon too good to air.</h3><p>ABC runs a Saturday-morning Hot Wheels cartoon. Rival toy makers complain to the US regulator that the show is really a half-hour advertisement, and ABC drops it in 1971.</p><span class="tag">Little-known</span></div></li>
+<li class="rv"><div class="yr">1977<small>End of an era</small></div><span class="dot"></span><div class="ev"><h3>The red line disappears.</h3><p>Spectraflame gives way to cheaper enamel around 1972. In 1977 the red tyre stripes go too, replaced by plain blackwalls. Everything made before is now called a <b>Redline</b>, and mint examples sell for thousands.</p><span class="tag">Collector's line</span></div></li>
+<li class="rv key"><div class="yr">1995<small>The hunt begins</small></div><span class="dot"></span><div class="ev"><h3>Treasure Hunts.</h3><p>Mattel hides a dozen limited cars in the regular Mainline assortment. Collecting changes for good: from buying cars to hunting them. In 2007 the hunt splits into two tiers, and the <b>Super Treasure Hunt</b> arrives with Spectraflame paint, a direct nod to 1968, and Real Riders rubber tyres.</p><span class="tag">Collector's line</span></div></li>
+<li class="rv"><div class="yr">1997<small>The twist</small></div><span class="dot"></span><div class="ev"><h3>It bought the rival.</h3><p>Hot Wheels was built to beat Matchbox. In 1997 Mattel bought Tyco Toys, Matchbox's owner, and both brands have lived under one roof ever since.</p></div></li>
+<li class="rv"><div class="yr">2001<small>Full scale</small></div><span class="dot"></span><div class="ev"><h3>The toy becomes a car.</h3><p>The Twin Mill, an Ira Gilford design from 1969, is built as Mattel's first full-size Hot Wheels replica. Real cars had been shrunk to 1:64 for 33 years. This was the first time it went the other way.</p></div></li>
+<li class="rv"><div class="yr">2011<small>29 May</small></div><span class="dot"></span><div class="ev"><h3>332 feet through the air.</h3><p>At the 100th-anniversary Indianapolis 500, Team Hot Wheels driver Tanner Foust jumps a truck <b>332 feet</b> ramp to ramp, a world record for a four-wheeled vehicle. The same year Hot Wheels enters the National Toy Hall of Fame.</p></div></li>
+<li class="rv"><div class="yr">2015<small>Dearborn</small></div><span class="dot"></span><div class="ev"><h3>The biggest loop.</h3><p>Engineers at Ford's research centre build a 12.5-foot orange track loop, confirmed by Guinness as the largest ever. It started with one technician building a track for his son.</p></div></li>
+<li class="rv"><div class="yr">2018<small>Fifty years</small></div><span class="dot"></span><div class="ev"><h3>Legends.</h3><p>The 50th anniversary launches the Hot Wheels Legends Tour, a travelling search for real custom cars. The winner is turned into a 1:64 casting, closing the loop that Harry Bradley started.</p></div></li>
+<li class="rv key"><div class="yr">2025<small>Today</small></div><span class="dot"></span><div class="ev"><h3>The best-selling toy on Earth.</h3><p>Industry tracker Circana names the Hot Wheels 1:64 single car the <b>world's top-selling toy</b> for 2023, 2024 and 2025. More than 6 billion have been made, and the basic car still costs about a dollar: less, after inflation, than it did in 1968.</p><span class="tag">Now</span></div></li>
+</ol>
+<div class="files">
+<h3 class="rv">The <em>files.</em></h3>
+<p class="mono rv">Six things most people who buy one have never heard</p>
+<div class="fgrid">
+<article class="file rv" data-no="File 01"><span class="stamp">Declassified</span><h4>Price frozen in time</h4><p>A 1968 car cost 69 to 89 cents, about $6 to $7.60 in today's money. A Mainline still costs roughly $1. Few toys have got cheaper for 58 years.</p></article>
+<article class="file rv" data-no="File 02"><span class="stamp">Declassified</span><h4>More than Detroit</h4><p>The Strong National Museum of Play notes that Mattel has made more toy cars than the US Big Three carmakers have made real ones, combined.</p></article>
+<article class="file rv" data-no="File 03"><span class="stamp">Declassified</span><h4>Filled up with petrol</h4><p>Early sales were helped by gas-station promotions, mostly at Shell: fill up with eight gallons and a Hot Wheels came free or for 69 cents.</p></article>
+<article class="file rv" data-no="File 04"><span class="stamp">Declassified</span><h4>The missile man</h4><p>Jack Ryan, the Mattel research chief who helped create Hot Wheels, had also engineered Barbie's movable joints. Before Mattel, he worked on guided missiles at Raytheon.</p></article>
+<article class="file rv" data-no="File 05"><span class="stamp">Declassified</span><h4>The name, twice claimed</h4><p>Legend says someone saw Bradley's customised El Camino in the Mattel car park and said “those are some hot wheels.” Mattel's naming specialist, Alexandra Laird, said she suggested it. Nobody has settled it.</p></article>
+<article class="file rv" data-no="File 06"><span class="stamp">Declassified</span><h4>Read the base</h4><p>The © year moulded under your car is when the casting was designed, not when your car was made. The real production week is in the base code. The decoder chapter below shows how to read it.</p></article>
+</div>
+</div>
+<p class="her-foot rv">Sources: <a href="https://en.wikipedia.org/wiki/Hot_Wheels">Wikipedia</a>, <a href="https://www.hagerty.com/media/?p=44288">Hagerty</a>, <a href="https://www.museumofplay.org/toys/hot-wheels/">The Strong National Museum of Play</a>, <a href="https://www.mentalfloss.com/article/86634/11-collectible-facts-about-hot-wheels">Mental Floss</a>, <a href="https://hagerty.com/media/news/the-rarest-hot-wheels-is-worth-more-than-its-full-scale-counterpart">Hagerty on the Beach Bomb</a>, <a href="https://www.npr.org/2022/12/16/1143282569/why-hot-wheels-are-one-of-the-most-inflation-proof-toys-in-american-history">NPR</a>, <a href="https://en.wikipedia.org/wiki/Jack_Ryan_(designer)">Jack Ryan</a>, <a href="https://www.autoblog.com/2011/05/29/tanner-foust-completes-record-setting-team-hot-wheels-jump-at-in/">Autoblog</a> and <a href="https://www.circana.com/post/circana-announces-its-annual-global-toy-industry-performance-award-winners-2">Circana</a>. Production totals differ between sources; the 6 billion figure is Mattel's own, as reported in 2022. Values are published estimates, not appraisals.</p>
+</div></section>
+
 <section class="ch" id="exhibition" style="padding-bottom:0"><div class="wrap">
-<div class="chh mono rv"><b>03</b><span class="rule"></span><span>The hall</span></div>
+<div class="chh mono rv"><b>04</b><span class="rule"></span><span>The hall</span></div>
 <div class="c3">
 <h2 class="statement rv">One stand.<br>Every car. <em>Spin it.</em></h2>
 <p class="lede rv">Choose a wing, search by name or exhibit number, then send the stand spinning and let it choose for you. Select the car in front to inspect it up close.</p>
@@ -386,7 +464,7 @@ body{padding-bottom:64px}
 </section>
 
 <section class="ch" id="archive"><div class="wrap">
-<div class="chh mono rv"><b>04</b><span class="rule"></span><span>The registry</span></div>
+<div class="chh mono rv"><b>05</b><span class="rule"></span><span>The registry</span></div>
 <div class="c3">
 <h2 class="statement rv">Every car,<br><em>as catalogued.</em></h2>
 <p class="lede rv">The ledger behind the hall: every car exactly as it was entered, spare copies included. Sort any column; select a row to inspect the car.</p>
@@ -400,7 +478,7 @@ body{padding-bottom:64px}
 </div></section>
 
 <section class="ch" id="decoder" style="padding-top:0"><div class="wrap">
-<div class="chh mono rv"><b>05</b><span class="rule"></span><span>The decoder</span></div>
+<div class="chh mono rv"><b>06</b><span class="rule"></span><span>The decoder</span></div>
 <div class="c3">
 <h2 class="statement rv">Read the<br><em>fine print.</em></h2>
 <p class="lede rv">Every card and every base carries a code. Most people tear the blister open and never read it. Here is how a collector does: what the card says about the release, and what the base says about the day the car was made.</p>
@@ -434,7 +512,7 @@ body{padding-bottom:64px}
 </div></section>
 
 <section class="ch" id="workshop" style="padding-top:0"><div class="wrap">
-<div class="chh mono rv"><b>06</b><span class="rule"></span><span>The workshop</span></div>
+<div class="chh mono rv"><b>07</b><span class="rule"></span><span>The workshop</span></div>
 <div class="c3">
 <h2 class="statement rv">Work <em>in progress.</em></h2>
 <p class="lede rv">No collection is ever finished. These exhibits are waiting on a better photograph, a confirmed fact, or a decision about the spare.</p>
@@ -646,7 +724,7 @@ const rvo=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)ret
 document.querySelectorAll(".rv").forEach(el=>rvo.observe(el));
 const navs=[...document.querySelectorAll(".nav a,.dock a")];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navs.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-["museum","why","exhibition","archive","decoder","workshop"].forEach(id=>spy.observe($(id)));
+["museum","why","heritage","exhibition","archive","decoder","workshop"].forEach(id=>spy.observe($(id)));
 let sTick=false;const hdr=$("hdr"),hero=$("top");
 function onScroll(){sTick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle("solid",y>40);hdr.style.setProperty("--pg",h>0?(y/h).toFixed(4):0);
 if(!calm&&y<innerHeight*1.2){hero.style.setProperty("--py",(y*.18).toFixed(1)+"px");$("show").style.opacity=Math.max(0,1-y/(innerHeight*.9)).toFixed(3)}}
