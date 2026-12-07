@@ -24,7 +24,10 @@
   "file": "003.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6e/DimachinniVeloce.jpg/revision/latest",
+  "w": 1600,
+  "h": 760
  },
  "4": {
   "term": "Volkswagen T3 Custom",
@@ -33,7 +36,10 @@
   "file": "004.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/37/VWT3Custom.jpg/revision/latest",
+  "w": 1600,
+  "h": 1092
  },
  "5": {
   "term": "Speed Bump",
@@ -42,7 +48,10 @@
   "file": "005.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/d/dd/Orange_u_gonna_speed_bump.JPG/revision/latest",
+  "w": 1600,
+  "h": 720
  },
  "6": {
   "term": "Mo-Stash",
@@ -51,7 +60,10 @@
   "file": "006.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/0e/Mo-StashSketch.jpg/revision/latest",
+  "w": 1177,
+  "h": 597
  },
  "7": {
   "term": "'87 Audi Quattro",
@@ -60,7 +72,10 @@
   "file": "007.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f2/%2787Audiquattro.jpg/revision/latest",
+  "w": 1600,
+  "h": 896
  },
  "8": {
   "term": "Kick Kart",
@@ -69,7 +84,10 @@
   "file": "008.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/00/KICK_KART_FJV83.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "9": {
   "term": "Custom '53 Chevy",
@@ -87,7 +105,10 @@
   "file": "010.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/9f/HondaS800Racing.jpg/revision/latest",
+  "w": 1600,
+  "h": 909
  },
  "11": {
   "term": "Loopster",
@@ -110,11 +131,14 @@
  "13": {
   "term": "Hi-Roller II",
   "page": "Hi-Roller II",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/e/e0/Hi-RollerIISketch.jpg/revision/latest",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/4/42/Hi-RollerII.jpg/revision/latest",
   "file": "013.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/42/Hi-RollerII.jpg/revision/latest",
+  "w": 1600,
+  "h": 772
  },
  "14": {
   "term": "Ghoul Mobile",
@@ -123,7 +147,10 @@
   "file": "014.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/c4/GhoulMobile.jpg/revision/latest",
+  "w": 1444,
+  "h": 757
  },
  "15": {
   "term": "Retro-Active",
@@ -132,7 +159,10 @@
   "file": "015.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/41/2011NM13_%28Large%29.JPG/revision/latest",
+  "w": 1440,
+  "h": 1080
  },
  "16": {
   "term": "'83 Chevy Silverado",
@@ -150,7 +180,10 @@
   "file": "017.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/7a/JurassicParkJeep.jpg/revision/latest",
+  "w": 1390,
+  "h": 989
  },
  "18": {
   "term": "Batman Arkham Knight Batmobile",
@@ -171,7 +204,10 @@
   "file": "020.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/10/1998Subaru22B2.jpg/revision/latest",
+  "w": 1600,
+  "h": 958
  },
  "21": {
   "term": "Pontiac Aztek Custom",
@@ -180,7 +216,10 @@
   "file": "021.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/55/PontiacAztekCustom.jpg/revision/latest",
+  "w": 1600,
+  "h": 957
  },
  "22": {
   "term": "Side Burn",
@@ -189,7 +228,10 @@
   "file": "022.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/1c/Wheels_Wings_71_catalog_Side_Burn.jpg/revision/latest",
+  "w": 1600,
+  "h": 758
  },
  "23": {
   "term": "Hako Type D",
@@ -198,7 +240,10 @@
   "file": "023.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/34/SupotsukaFR.jpg/revision/latest",
+  "w": 1600,
+  "h": 838
  },
  "24": {
   "term": "Lil Roar",
@@ -207,7 +252,10 @@
   "file": "024.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/b7/Lil%27Roar.jpg/revision/latest",
+  "w": 1600,
+  "h": 1164
  },
  "25": {
   "term": "Dragtor",
@@ -225,7 +273,10 @@
   "file": "026.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/ac/TMNT_Party_Wagon_-_19_SDCC_1200pxOTD.png/revision/latest",
+  "w": 1200,
+  "h": 600
  },
  "27": {
   "term": "Alfa Romeo GTV6 3.0",
@@ -234,7 +285,10 @@
   "file": "027.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/98/AlfaRomeoGTV6.jpg/revision/latest",
+  "w": 1517,
+  "h": 666
  },
  "28": {
   "term": "'91 Mazda MX-5 Miata",
@@ -243,7 +297,10 @@
   "file": "028.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/1d/2019NM25_%28Large%29.JPG/revision/latest",
+  "w": 1438,
+  "h": 1080
  },
  "29": {
   "term": "Dodge Van",
@@ -252,7 +309,10 @@
   "file": "029.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/bb/Dajiban_Turquoise_21.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "30": {
   "term": "Kobra",
@@ -265,7 +325,10 @@
   "file": "031.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/35/Drift%27nBrake.jpg/revision/latest",
+  "w": 1509,
+  "h": 720
  },
  "32": {
   "term": "'62 Corvette Gasser",
@@ -274,7 +337,10 @@
   "file": "032.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6d/%2762CorvetteGasser.jpg/revision/latest",
+  "w": 1600,
+  "h": 869
  },
  "33": {
   "same": 32
@@ -289,16 +355,22 @@
   "file": "035.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/ae/RinkRacer.jpg/revision/latest",
+  "w": 1600,
+  "h": 1079
  },
  "36": {
   "term": "Ravenger S/T",
   "page": "Ravenger S/T",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/b/bf/RavengerSTSketch.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/c/c1/RavengerST.jpg/revision/latest",
   "file": "036.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/c1/RavengerST.jpg/revision/latest",
+  "w": 1600,
+  "h": 761
  },
  "37": {
   "term": "Maserati Shamal",
@@ -307,7 +379,10 @@
   "file": "037.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/5d/MaseratiShamal.jpg/revision/latest",
+  "w": 1600,
+  "h": 799
  },
  "38": {
   "term": "Ferrari SF90 Stradale",
@@ -316,7 +391,10 @@
   "file": "038.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a8/FerrariSF90Stradale.jpg/revision/latest",
+  "w": 1600,
+  "h": 695
  },
  "39": {
   "term": "'71 Lamborghini Miura SV",
@@ -325,7 +403,10 @@
   "file": "039.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a3/Lambo.Miura.HWiD.Eagleye.jpg/revision/latest",
+  "w": 1280,
+  "h": 908
  },
  "40": {
   "term": "Gordon Murray Automotive T.50s",
@@ -334,7 +415,10 @@
   "file": "040.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/ec/GMAT.50S.jpg/revision/latest",
+  "w": 1600,
+  "h": 848
  },
  "41": {
   "term": "Porsche 911 Carrera Club",
@@ -352,19 +436,25 @@
   "file": "042.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/bd/Czinger21C.jpg/revision/latest",
+  "w": 1278,
+  "h": 533
  },
  "43": {
   "same": 4
  },
  "44": {
   "term": "Megane Trophy",
-  "page": "M\u00e9gane Trophy",
+  "page": "Mégane Trophy",
   "img": "https://static.wikia.nocookie.net/hotwheels/images/1/1f/RENAULT_MEGANE_TROPHY_B.jpg/revision/latest/scale-to-width-down/800",
   "file": "044.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/1f/RENAULT_MEGANE_TROPHY_B.jpg/revision/latest",
+  "w": 1600,
+  "h": 833
  },
  "45": {
   "term": "Bullet Proof",
@@ -382,7 +472,10 @@
   "file": "046.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/93/SilviaS15Forza_%281%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "47": {
   "term": "2018 COPO Camaro",
@@ -391,7 +484,10 @@
   "file": "047.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/fd/2019_%2718_COPO_Camaro_SS.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "48": {
   "term": "Nissan 300ZX Twin Turbo",
@@ -400,7 +496,10 @@
   "file": "048.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/44/2019NM16_%28Large%29.JPG/revision/latest",
+  "w": 1441,
+  "h": 1080
  },
  "49": {
   "term": "The Vanster",
@@ -418,7 +517,10 @@
   "file": "050.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/3d/HondaMotocompo.jpg/revision/latest",
+  "w": 1476,
+  "h": 1422
  },
  "51": {
   "term": "Batman & Robin Batmobile",
@@ -427,7 +529,10 @@
   "file": "051.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/77/GeorgeClooneyBatmobile.jpg/revision/latest",
+  "w": 1600,
+  "h": 678
  },
  "52": {
   "term": "'67 Austin Mini Van",
@@ -436,7 +541,10 @@
   "file": "052.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/e5/NOSEMini.jpg/revision/latest",
+  "w": 1600,
+  "h": 1115
  },
  "53": {
   "term": "'95 Mazda RX-7",
@@ -445,7 +553,10 @@
   "file": "053.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/4e/2017NM48_%28Large%29.JPG/revision/latest",
+  "w": 1437,
+  "h": 1080
  },
  "54": {
   "term": "Steamboat Willie",
@@ -463,7 +574,10 @@
   "file": "055.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/03/78_dodge_lil_red_express_pickup_2012_red.png/revision/latest",
+  "w": 1024,
+  "h": 600
  },
  "56": {
   "term": "Shelby Cobra Daytona Coupe",
@@ -481,7 +595,10 @@
   "file": "057.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/8/88/17FordGT_%282%29.JPG/revision/latest",
+  "w": 1440,
+  "h": 1080
  },
  "58": {
   "term": "2008 Mercedes-Benz CLK 63 AMG Black Series",
@@ -490,7 +607,10 @@
   "file": "058.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6f/CLK63AMGBS.jpg/revision/latest",
+  "w": 1600,
+  "h": 889
  },
  "59": {
   "term": "'98 Toyota Altezza",
@@ -499,7 +619,10 @@
   "file": "059.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6f/%2798ToyotaAltezza.jpg/revision/latest",
+  "w": 1512,
+  "h": 888
  },
  "60": {
   "term": "'71 Porsche 911",
@@ -508,7 +631,10 @@
   "file": "060.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/cf/71Porsche911_%281%29.JPG/revision/latest",
+  "w": 1024,
+  "h": 768
  },
  "61": {
   "term": "HW Tour Bus",
@@ -517,7 +643,10 @@
   "file": "061.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/91/HWTourBus.jpg/revision/latest",
+  "w": 1600,
+  "h": 897
  },
  "62": {
   "term": "2024 Toyota Tacoma TRD Pro",
@@ -526,7 +655,10 @@
   "file": "062.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/b4/2024ToyotaTacoma.jpg/revision/latest",
+  "w": 1600,
+  "h": 1014
  },
  "63": {
   "term": "Maserati MC20",
@@ -535,7 +667,10 @@
   "file": "063.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/64/MaseratiMC20.jpg/revision/latest",
+  "w": 1600,
+  "h": 715
  },
  "64": {
   "term": "Cruise Bruiser",
@@ -553,16 +688,22 @@
   "file": "065.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/2/2f/HotWheengs.jpg/revision/latest",
+  "w": 1600,
+  "h": 878
  },
  "66": {
   "term": "Slide-Burn",
   "page": "Slide-Burn",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/c/c5/SlideBurnSketch.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/0/08/Slide-Burn.jpg/revision/latest",
   "file": "066.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/08/Slide-Burn.jpg/revision/latest",
+  "w": 1600,
+  "h": 715
  },
  "67": {
   "same": 66
@@ -574,7 +715,10 @@
   "file": "068.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f3/AlfaRomeoGiuliaTISuper.jpg/revision/latest",
+  "w": 1600,
+  "h": 839
  },
  "69": {
   "term": "Mid Mill",
@@ -583,7 +727,10 @@
   "file": "069.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/9f/Midmillposter.jpg/revision/latest",
+  "w": 1093,
+  "h": 737
  },
  "70": {
   "term": "Terra-Tracktyl",
@@ -592,7 +739,10 @@
   "file": "070.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/2/2f/Terra-Tracktyl.jpg/revision/latest",
+  "w": 1600,
+  "h": 889
  },
  "71": {
   "term": "Flippin' Fast",
@@ -601,7 +751,10 @@
   "file": "071.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/9c/Flippin%27Fast.jpg/revision/latest",
+  "w": 1600,
+  "h": 667
  },
  "72": {
   "term": "'68 Lotus Type 49",
@@ -610,7 +763,10 @@
   "file": "072.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f8/Lotus49.jpg/revision/latest",
+  "w": 1600,
+  "h": 606
  },
  "73": {
   "term": "Renault Espace F1",
@@ -619,7 +775,10 @@
   "file": "073.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/50/RenaultEspaceF1.jpg/revision/latest",
+  "w": 1600,
+  "h": 1097
  },
  "74": {
   "term": "'70 Plymouth Superbird",
@@ -646,7 +805,10 @@
   "file": "076.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/07/2016NM07_%28Large%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "77": {
   "term": "Toyota GR86 Cup",
@@ -655,7 +817,10 @@
   "file": "077.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6e/ToyotaGR86Cup.jpg/revision/latest",
+  "w": 1600,
+  "h": 811
  },
  "78": {
   "term": "Mazda RX-3",
@@ -664,7 +829,10 @@
   "file": "078.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/18/Mazda_RX-3-2016_Car_Culture-Japan_Historics.jpg/revision/latest",
+  "w": 1024,
+  "h": 697
  },
  "79": {
   "term": "Porsche 911 Carrera Cup",
@@ -681,11 +849,14 @@
  "81": {
   "term": "Kowloon'd Hypervan",
   "page": "Kowloon'd Hypervan",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/5/5f/Kowloon%27dHypervanSketch.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/a/a0/Kowloon%27dHypervan.jpg/revision/latest",
   "file": "081.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a0/Kowloon%27dHypervan.jpg/revision/latest",
+  "w": 1600,
+  "h": 1417
  },
  "82": {
   "term": "'17 Ford F-150 Raptor",
@@ -715,7 +886,10 @@
   "file": "085.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/75/DSCN3886.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "86": {
   "term": "Speed Driver",
@@ -724,7 +898,10 @@
   "file": "086.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/7f/2020NM14_%28Large%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "87": {
   "same": 71
@@ -739,16 +916,22 @@
   "file": "089.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a5/Vespa.jpg/revision/latest",
+  "w": 1599,
+  "h": 1176
  },
  "90": {
   "term": "Twin Dorado",
   "page": "Twin Dorado",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/b/be/TwinDoradoSketch.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/a/a1/TwinDorado.jpg/revision/latest",
   "file": "090.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a1/TwinDorado.jpg/revision/latest",
+  "w": 1600,
+  "h": 764
  },
  "91": {
   "term": "Bugatti Bolide",
@@ -757,7 +940,10 @@
   "file": "091.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/2/26/BugattiBolide.jpg/revision/latest",
+  "w": 1600,
+  "h": 666
  },
  "92": {
   "term": "Aston Martin DB4GT High-Speed Edition",
@@ -766,7 +952,10 @@
   "file": "092.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/eb/AstonMartinDB4Racer.jpg/revision/latest",
+  "w": 1600,
+  "h": 679
  },
  "93": {
   "term": "LB-Silhouette Works GT Nissan 35GT-RR Ver.2",
@@ -775,7 +964,10 @@
   "file": "093.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6c/GRX63_-_LB-Silhouette_WORKS_GT_Nissan_35GT-RR_VER.2.jpg/revision/latest",
+  "w": 1600,
+  "h": 1280
  },
  "94": {
   "term": "Ford Mustang Dark Horse",
@@ -784,7 +976,10 @@
   "file": "094.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/57/FordMustangDarkHorse.jpg/revision/latest",
+  "w": 1600,
+  "h": 779
  },
  "95": {
   "same": 35
@@ -796,7 +991,10 @@
   "file": "096.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/e4/SandBurner.jpg/revision/latest",
+  "w": 1600,
+  "h": 908
  },
  "97": {
   "term": "Street Wiener",
@@ -805,7 +1003,10 @@
   "file": "097.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/69/StreetWiener.jpg/revision/latest",
+  "w": 1600,
+  "h": 1010
  },
  "98": {
   "term": "Custom '18 Ford Mustang GT",
@@ -814,7 +1015,10 @@
   "file": "098.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f8/Custom_18_Mustang_gulf_19.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "99": {
   "term": "Porsche 904 Carrera GTS",
@@ -823,7 +1027,10 @@
   "file": "099.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/c2/Porsche904.jpg/revision/latest",
+  "w": 1600,
+  "h": 748
  },
  "100": {
   "term": "Buns of Steel",
@@ -832,7 +1039,10 @@
   "file": "100.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6d/BunsOfSteel.JPG/revision/latest",
+  "w": 1024,
+  "h": 768
  },
  "101": {
   "term": "King Kuda",
@@ -859,7 +1069,10 @@
   "file": "103.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/79/NM39Reece.JPG/revision/latest",
+  "w": 1440,
+  "h": 1080
  },
  "104": {
   "term": "Ford Escort RS1600",
@@ -886,7 +1099,10 @@
   "file": "106.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/cf/Drift-Ender.jpg/revision/latest",
+  "w": 1600,
+  "h": 1112
  },
  "107": {
   "term": "Monster Dairy Delivery",
@@ -904,7 +1120,10 @@
   "file": "108.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/48/LongBloc.jpg/revision/latest",
+  "w": 1600,
+  "h": 742
  },
  "109": {
   "term": "Gotta Go",
@@ -913,16 +1132,22 @@
   "file": "109.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/bf/2017NM17_%28Large%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "110": {
   "term": "'90 Honda Civic EF",
   "page": "'90 Honda Civic EF",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/a/a7/Civic_EF_29th_Annual_Collectors_Convention.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/d/db/1990HondaEF.jpg/revision/latest",
   "file": "110.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/d/db/1990HondaEF.jpg/revision/latest",
+  "w": 1600,
+  "h": 931
  },
  "111": {
   "term": "Stockar",
@@ -940,7 +1165,10 @@
   "file": "112.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/af/2021NM25_%28Large%29.JPG/revision/latest",
+  "w": 1438,
+  "h": 1080
  },
  "113": {
   "term": "BMW 2002",
@@ -958,7 +1186,10 @@
   "file": "114.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a2/2021BMWM5.jpg/revision/latest",
+  "w": 1600,
+  "h": 792
  },
  "115": {
   "term": "Nissan 240SX (S14)",
@@ -967,7 +1198,10 @@
   "file": "115.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/8/89/2019FFP-OF01_%28Large%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "116": {
   "term": "Back to the Future Time Machine 1955",
@@ -976,7 +1210,10 @@
   "file": "116.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/3a/Back_to_the_Future_1955-HW_2017_Entertainment_Series-Mix_D.jpg/revision/latest",
+  "w": 1600,
+  "h": 949
  },
  "117": {
   "term": "2016 Ford GT Race",
@@ -985,7 +1222,10 @@
   "file": "117.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/2/2d/2016FordGTRace_%281%29.JPG/revision/latest",
+  "w": 1440,
+  "h": 1080
  },
  "118": {
   "term": "2021 Toyota GR Supra",
@@ -994,7 +1234,10 @@
   "file": "118.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/36/%2721ToyotaSupra.jpg/revision/latest",
+  "w": 1426,
+  "h": 747
  },
  "119": {
   "term": "1970 Plymouth Road Runner",
@@ -1003,7 +1246,10 @@
   "file": "119.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/4/4c/Roadrunner98FE.jpg/revision/latest",
+  "w": 1600,
+  "h": 1200
  },
  "120": {
   "term": "'65 Ford Mustang 2+2 Fastback",
@@ -1021,7 +1267,10 @@
   "file": "121.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/fb/2012THO-84FMSVO_%28Large%29.JPG/revision/latest",
+  "w": 1438,
+  "h": 1080
  },
  "122": {
   "term": "'18 Ford Mustang RTR Spec 5",
@@ -1030,7 +1279,10 @@
   "file": "122.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/02/%2718MustangRTR.jpg/revision/latest",
+  "w": 1517,
+  "h": 762
  },
  "123": {
   "term": "'69 Ford Mustang Boss 302",
@@ -1039,7 +1291,10 @@
   "file": "123.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/9d/2012-69FordMustangBoss302.jpg/revision/latest",
+  "w": 1006,
+  "h": 472
  },
  "124": {
   "term": "'71 Mustang Mach 1",
@@ -1048,7 +1303,10 @@
   "file": "124.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/fc/71MustangMach1_LG_Yellow.JPG/revision/latest",
+  "w": 1024,
+  "h": 492
  },
  "125": {
   "term": "Custom '68 Camaro",
@@ -1057,16 +1315,22 @@
   "file": "125.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/16/Custom_68_Camaro_Illustration.png/revision/latest",
+  "w": 1440,
+  "h": 931
  },
  "126": {
   "term": "Shelby Cobra 427 S/C",
-  "page": "Classic Cobra",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/3/3b/CobraOA.png/revision/latest/scale-to-width-down/800",
+  "page": "1965 Shelby Cobra 427 S/C",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/e/e4/1965ShelbyCobra.jpg/revision/latest",
   "file": "126.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/e4/1965ShelbyCobra.jpg/revision/latest",
+  "w": 1600,
+  "h": 840
  },
  "127": {
   "term": "Mod Speeder",
@@ -1075,7 +1339,10 @@
   "file": "127.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f6/ModSpeeder.jpg/revision/latest",
+  "w": 1600,
+  "h": 751
  },
  "128": {
   "same": 78
@@ -1087,7 +1354,10 @@
   "file": "129.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/be/JaguarXJC.jpg/revision/latest",
+  "w": 1600,
+  "h": 768
  },
  "130": {
   "term": "2013 SRT Viper",
@@ -1100,12 +1370,15 @@
  },
  "131": {
   "term": "Lamborghini Huracan Sterrato",
-  "page": "Lamborghini Hurac\u00e1n Sterrato",
+  "page": "Lamborghini Huracán Sterrato",
   "img": "https://static.wikia.nocookie.net/hotwheels/images/1/1f/LamborghiniHurac%C3%A1nSterrato.jpg/revision/latest/scale-to-width-down/800",
   "file": "131.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/1f/LamborghiniHurac%C3%A1nSterrato.jpg/revision/latest",
+  "w": 1600,
+  "h": 762
  },
  "132": {
   "term": "'89 Mercedes-Benz 560 SEC AMG",
@@ -1114,7 +1387,10 @@
   "file": "132.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/3/3c/Mercedes-Benz560SECAMG.jpg/revision/latest",
+  "w": 1433,
+  "h": 658
  },
  "133": {
   "same": 129
@@ -1129,7 +1405,10 @@
   "file": "135.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/9/97/964TurboConvertible.jpg/revision/latest",
+  "w": 1600,
+  "h": 786
  },
  "136": {
   "term": "'96 Dodge Viper GTS",
@@ -1138,7 +1417,10 @@
   "file": "136.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/52/DodgeViperGTS.jpg/revision/latest",
+  "w": 1600,
+  "h": 770
  },
  "137": {
   "term": "Rodger Dodger 2.0",
@@ -1147,7 +1429,10 @@
   "file": "137.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/a/a1/NM48Reece.JPG/revision/latest",
+  "w": 1440,
+  "h": 1080
  },
  "138": {
   "term": "Ford GT",
@@ -1165,7 +1450,10 @@
   "file": "139.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/76/31911166_2062304190703691_5053208325743706112_o.jpg/revision/latest",
+  "w": 1600,
+  "h": 1224
  },
  "140": {
   "term": "El Segundo Rallye",
@@ -1174,7 +1462,10 @@
   "file": "140.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/c5/ElSegundoRallye.jpg/revision/latest",
+  "w": 1600,
+  "h": 722
  },
  "141": {
   "term": "'20 Dodge Charger Hellcat",
@@ -1183,7 +1474,10 @@
   "file": "141.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/8/86/DodgeChargerSRTHellCatWidebodyFleet.jpg/revision/latest",
+  "w": 1334,
+  "h": 750
  },
  "142": {
   "same": 38
@@ -1195,7 +1489,10 @@
   "file": "143.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/f8/BMW635CSi.jpg/revision/latest",
+  "w": 1600,
+  "h": 786
  },
  "144": {
   "term": "'67 Shelby GT500",
@@ -1213,7 +1510,10 @@
   "file": "145.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/d/de/RRRoadsterOA.png/revision/latest",
+  "w": 1472,
+  "h": 672
  },
  "146": {
   "term": "Ford Mustang GTD",
@@ -1222,7 +1522,10 @@
   "file": "146.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/1/14/FordMustangGTD.jpg/revision/latest",
+  "w": 1600,
+  "h": 971
  },
  "147": {
   "term": "Limited Grip",
@@ -1231,7 +1534,10 @@
   "file": "147.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/cb/LimitedGrip.jpg/revision/latest",
+  "w": 1422,
+  "h": 743
  },
  "148": {
   "same": 73
@@ -1243,7 +1549,10 @@
   "file": "149.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/e0/Volvo240Drift.jpg/revision/latest",
+  "w": 1537,
+  "h": 708
  },
  "150": {
   "term": "Ferrari 365 GTB4 Competizione",
@@ -1252,7 +1561,10 @@
   "file": "150.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/e/ed/Ferrari365Competizione.jpg/revision/latest",
+  "w": 1600,
+  "h": 765
  },
  "151": {
   "term": "'73 Honda Civic Custom",
@@ -1261,7 +1573,10 @@
   "file": "151.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/8/8d/%2773HondaCivicCustom.jpg/revision/latest",
+  "w": 1486,
+  "h": 823
  },
  "152": {
   "same": 2
@@ -1276,7 +1591,10 @@
   "file": "154.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/d/da/Porsche911R.jpg/revision/latest",
+  "w": 1600,
+  "h": 858
  },
  "155": {
   "term": "Quadra Turbo-R V-Tech",
@@ -1285,7 +1603,10 @@
   "file": "155.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/c/c4/Quadra.jpg/revision/latest",
+  "w": 1600,
+  "h": 669
  },
  "156": {
   "term": "'59 Chevy Impala",
@@ -1312,7 +1633,10 @@
   "file": "158.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/50/CamaroZL1.JPG/revision/latest",
+  "w": 1600,
+  "h": 906
  },
  "159": {
   "term": "Muscle and Blown",
@@ -1321,7 +1645,10 @@
   "file": "159.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/0b/2021NM31_%28Large%29.JPG/revision/latest",
+  "w": 1441,
+  "h": 1080
  },
  "160": {
   "term": "'33 Ford Lo Boy",
@@ -1339,16 +1666,22 @@
   "file": "161.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/58/2007NM15_%28Large%29.JPG/revision/latest",
+  "w": 1439,
+  "h": 1080
  },
  "162": {
   "term": "Cockney Cab II",
   "page": "Cockney Cab II",
-  "img": "https://static.wikia.nocookie.net/hotwheels/images/5/51/CockneyCabII.jpg/revision/latest/scale-to-width-down/800",
+  "img": "https://static.wikia.nocookie.net/hotwheels/images/6/6d/Cockney_Cab_II_Throwback_Loose.jpg/revision/latest",
   "file": "162.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6d/Cockney_Cab_II_Throwback_Loose.jpg/revision/latest",
+  "w": 1600,
+  "h": 758
  },
  "163": {
   "term": "Time Attaxi",
@@ -1357,7 +1690,10 @@
   "file": "163.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/0/08/2016NM39_%28Large%29.JPG/revision/latest",
+  "w": 1437,
+  "h": 1080
  },
  "164": {
   "term": "Drift Rod",
@@ -1366,7 +1702,10 @@
   "file": "164.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/f/fa/2013NM19_%28Large%29.JPG/revision/latest",
+  "w": 1441,
+  "h": 1080
  },
  "165": {
   "term": "Rip Rod",
@@ -1387,7 +1726,10 @@
   "file": "167.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/5/5b/DatsunSunnyCoupe.jpg/revision/latest",
+  "w": 1600,
+  "h": 949
  },
  "168": {
   "term": "Lotus Cortina",
@@ -1396,7 +1738,10 @@
   "file": "168.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/7/76/LotusCortina.jpg/revision/latest",
+  "w": 1600,
+  "h": 846
  },
  "169": {
   "term": "El Segundo Coupe",
@@ -1405,7 +1750,10 @@
   "file": "169.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/b/ba/ElSegundoCoupe.jpg/revision/latest",
+  "w": 1547,
+  "h": 729
  },
  "170": {
   "term": "Lucid Air",
@@ -1414,7 +1762,10 @@
   "file": "170.webp",
   "type": "image/webp",
   "ok": true,
-  "rank": 0
+  "rank": 0,
+  "orig": "https://static.wikia.nocookie.net/hotwheels/images/6/6b/LucidAir.jpg/revision/latest",
+  "w": 1600,
+  "h": 822
  },
  "171": {
   "same": 136

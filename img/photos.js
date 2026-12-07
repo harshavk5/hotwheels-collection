@@ -497,7 +497,7 @@ window.PHOTOS = {
  },
  "126": {
   "file": "126.webp",
-  "page": "Classic Cobra"
+  "page": "1965 Shelby Cobra 427 S/C"
  },
  "127": {
   "file": "127.webp",
